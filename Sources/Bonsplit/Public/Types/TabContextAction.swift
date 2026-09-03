@@ -5,6 +5,8 @@ public enum TabContextAction: String, CaseIterable, Sendable {
     case rename
     case clearName
     case copyIdentifiers
+    /// Requests closing the selected tab through the host's normal close path.
+    case close
     case closeToLeft
     case closeToRight
     case closeOthers
@@ -21,6 +23,10 @@ public enum TabContextAction: String, CaseIterable, Sendable {
     case markAsRead
     case markAsUnread
     case toggleZoom
+    /// Requests a host-owned Claude update for the selected tab.
+    case updateClaude
+    /// Requests destructive termination of the selected tab's remote tmux session.
+    case terminateRemoteTmux
     case forkConversation
     case forkConversationRight
     case forkConversationLeft

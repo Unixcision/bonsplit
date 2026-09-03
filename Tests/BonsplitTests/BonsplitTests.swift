@@ -246,10 +246,15 @@ final class BonsplitTests: XCTestCase {
 
     func testDefaultSplitButtonTooltips() {
         let defaults = BonsplitConfiguration.SplitButtonTooltips.default
-        XCTAssertEqual(defaults.newTerminal, "New Terminal")
-        XCTAssertEqual(defaults.newBrowser, "New Browser")
-        XCTAssertEqual(defaults.splitRight, "Split Right")
-        XCTAssertEqual(defaults.splitDown, "Split Down")
+        let localizedTooltips = [
+            defaults.newTerminal,
+            defaults.newBrowser,
+            defaults.splitRight,
+            defaults.splitDown
+        ]
+
+        XCTAssertTrue(localizedTooltips.allSatisfy { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty })
+        XCTAssertEqual(Set(localizedTooltips).count, localizedTooltips.count)
     }
 
     func testDefaultSplitActionButtons() {
@@ -1540,7 +1545,7 @@ final class BonsplitTests: XCTestCase {
     }
 
     @MainActor
-    func testTabContextMenuBuilderCreatesAppKitMoveSubmenu() throws {
+    func testTabContextMenuBuilderUsesHostActionsAndOmitsCrossWorkspaceMove() throws {
         let target = TabContextMenuActionTarget()
         var selectedAction: TabContextAction?
         var selectedDestinationId: String?
@@ -1560,10 +1565,14 @@ final class BonsplitTests: XCTestCase {
             canMoveToLeftPane: false,
             canMoveToRightPane: true,
             canForkConversation: false,
+            canUpdateClaude: true,
+            canTerminateRemoteTmux: true,
             forkConversationDefaultAction: .forkConversationRight,
             isZoomed: false,
             hasSplits: true,
-            shortcuts: [:]
+            shortcuts: [
+                .close: KeyboardShortcut("w", modifiers: .command)
+            ]
         )
         var moveDestinationRequestCount = 0
         let snapshot = TabContextMenuSnapshot(
@@ -1578,21 +1587,27 @@ final class BonsplitTests: XCTestCase {
         )
 
         let menu = TabContextMenuBuilder.makeMenu(snapshot: snapshot, target: target)
-        let moveItem = menu.items.first { $0.title == "Move Tab" }
+        XCTAssertEqual(moveDestinationRequestCount, 0)
+        XCTAssertNil(contextMenuItem(for: .move, in: menu))
+        XCTAssertNil(contextMenuItem(for: .copyIdentifiers, in: menu))
+        XCTAssertFalse(zip(menu.items, menu.items.dropFirst()).contains { pair in
+            pair.0.isSeparatorItem && pair.1.isSeparatorItem
+        })
 
-        XCTAssertEqual(moveDestinationRequestCount, 1)
-        XCTAssertNotNil(moveItem)
-        XCTAssertTrue(moveItem?.isEnabled ?? false)
-        XCTAssertEqual(moveItem?.submenu?.items.map(\.title), ["Move Tab to New Workspace", "Workspace A"])
-        XCTAssertEqual(moveItem?.submenu?.items.map(\.isEnabled), [true, false])
+        let closeItem = try XCTUnwrap(contextMenuItem(for: .close, in: menu))
+        XCTAssertTrue(closeItem.isEnabled)
+        XCTAssertNotNil(closeItem.image)
+        XCTAssertEqual(closeItem.keyEquivalent, "w")
+        XCTAssertEqual(closeItem.keyEquivalentModifierMask, .command)
 
-        let newWorkspaceItem = try XCTUnwrap(moveItem?.submenu?.items.first)
-        target.performContextAction(newWorkspaceItem)
-        XCTAssertEqual(selectedAction, .moveToNewWorkspace)
+        let updateItem = try XCTUnwrap(contextMenuItem(for: .updateClaude, in: menu))
+        XCTAssertNotNil(updateItem.image)
+        target.performContextAction(updateItem)
+        XCTAssertEqual(selectedAction, .updateClaude)
 
-        let workspaceItem = try XCTUnwrap(moveItem?.submenu?.items.dropFirst().first)
-        target.performMoveDestination(workspaceItem)
-        XCTAssertEqual(selectedDestinationId, "workspace:abc")
+        let actionableItems = menu.items.filter { !$0.isSeparatorItem }
+        XCTAssertEqual(actionableItems.last?.representedObject as? String, TabContextAction.terminateRemoteTmux.rawValue)
+        XCTAssertNil(selectedDestinationId)
     }
 
     @MainActor
@@ -1616,6 +1631,8 @@ final class BonsplitTests: XCTestCase {
                 canMoveToLeftPane: false,
                 canMoveToRightPane: false,
                 canForkConversation: false,
+                canUpdateClaude: false,
+                canTerminateRemoteTmux: false,
                 forkConversationDefaultAction: .forkConversationRight,
                 isZoomed: false,
                 hasSplits: false,
@@ -1625,10 +1642,8 @@ final class BonsplitTests: XCTestCase {
         )
 
         let menu = TabContextMenuBuilder.makeMenu(snapshot: snapshot, target: target)
-        let muteItem = try XCTUnwrap(menu.items.first { $0.title == "Mute Tab" })
-        target.performContextAction(muteItem)
-
-        XCTAssertEqual(selectedAction, .toggleAudioMute)
+        XCTAssertNil(contextMenuItem(for: .toggleAudioMute, in: menu))
+        XCTAssertNil(selectedAction)
     }
 
     @MainActor
@@ -1650,6 +1665,8 @@ final class BonsplitTests: XCTestCase {
                 canMoveToLeftPane: false,
                 canMoveToRightPane: false,
                 canForkConversation: false,
+                canUpdateClaude: false,
+                canTerminateRemoteTmux: false,
                 forkConversationDefaultAction: .forkConversationRight,
                 isZoomed: false,
                 hasSplits: false,
@@ -1660,8 +1677,7 @@ final class BonsplitTests: XCTestCase {
 
         let menu = TabContextMenuBuilder.makeMenu(snapshot: snapshot, target: target)
 
-        XCTAssertTrue(menu.items.contains { $0.title == "Unmute Tab" })
-        XCTAssertFalse(menu.items.contains { $0.title == "Mute Tab" })
+        XCTAssertNil(contextMenuItem(for: .toggleAudioMute, in: menu))
     }
 
     @MainActor
@@ -1683,6 +1699,8 @@ final class BonsplitTests: XCTestCase {
             canMoveToLeftPane: false,
             canMoveToRightPane: false,
             canForkConversation: true,
+            canUpdateClaude: false,
+            canTerminateRemoteTmux: false,
             forkConversationDefaultAction: .forkConversationLeft,
             isZoomed: false,
             hasSplits: false,
@@ -1695,19 +1713,29 @@ final class BonsplitTests: XCTestCase {
         )
 
         let menu = TabContextMenuBuilder.makeMenu(snapshot: snapshot, target: target)
-        let forkItem = try XCTUnwrap(menu.items.first { $0.title == "Fork Conversation" })
+        let forkItem = try XCTUnwrap(contextMenuItem(for: .forkConversation, in: menu))
         target.performContextAction(forkItem)
         XCTAssertEqual(selectedAction, .forkConversation)
 
-        let forkSubmenuItem = try XCTUnwrap(menu.items.first { $0.title == "Fork Conversation To" })
+        let forkSubmenuItem = try XCTUnwrap(menu.items.first { $0.submenu != nil })
         let destinationItems = try XCTUnwrap(forkSubmenuItem.submenu?.items.filter { !$0.isSeparatorItem })
         XCTAssertEqual(
-            destinationItems.map(\.title),
-            ["Right Split", "Left Split", "Top Split", "Bottom Split", "New Tab", "New Workspace"]
+            destinationItems.compactMap { $0.representedObject as? String },
+            [
+                TabContextAction.forkConversationRight.rawValue,
+                TabContextAction.forkConversationLeft.rawValue,
+                TabContextAction.forkConversationTop.rawValue,
+                TabContextAction.forkConversationBottom.rawValue,
+                TabContextAction.forkConversationNewTab.rawValue
+            ]
         )
-        XCTAssertEqual(destinationItems.map(\.state), [.off, .on, .off, .off, .off, .off])
+        XCTAssertEqual(destinationItems.map(\.state), [.off, .on, .off, .off, .off])
 
-        let newTabItem = try XCTUnwrap(destinationItems.first { $0.title == "New Tab" })
+        let newTabItem = try XCTUnwrap(
+            destinationItems.first {
+                $0.representedObject as? String == TabContextAction.forkConversationNewTab.rawValue
+            }
+        )
         target.performContextAction(newTabItem)
         XCTAssertEqual(selectedAction, .forkConversationNewTab)
     }
@@ -2357,14 +2385,14 @@ final class BonsplitTests: XCTestCase {
     }
 
     @MainActor
-    func testSelectedTabLeftSeparatorDoesNotOverlapBottomSeparator() {
+    func testSelectedTabPillDoesNotDrawLegacyLeftSeparator() {
         guard let alphas = renderedSelectedTabLeftSeparatorAlphas() else {
             XCTFail("Expected rendered selected tab separator alphas")
             return
         }
 
-        XCTAssertGreaterThan(alphas.top, 0.3)
-        XCTAssertEqual(alphas.bottom, alphas.top, accuracy: 0.08)
+        XCTAssertLessThan(alphas.top, 0.08)
+        XCTAssertGreaterThan(alphas.bottom, 0.3)
     }
 
     @MainActor
@@ -3279,6 +3307,11 @@ final class BonsplitTests: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(0.01))
         } while Date() < deadline
         return firstDescendant(ofType: type, in: root, where: predicate)
+    }
+
+    @MainActor
+    private func contextMenuItem(for action: TabContextAction, in menu: NSMenu) -> NSMenuItem? {
+        menu.items.first { $0.representedObject as? String == action.rawValue }
     }
 
     private func firstDescendant<T: NSView>(

@@ -12,9 +12,11 @@ enum TabBarMetrics {
     static let tabHeight: CGFloat = 30
     static let tabMinWidth: CGFloat = 48
     static let tabMaxWidth: CGFloat = 220
-    static let tabCornerRadius: CGFloat = 0
+    static let tabCornerRadius: CGFloat = 9
     static let tabHorizontalPadding: CGFloat = 6
-    static let tabSpacing: CGFloat = 0
+    static let tabSpacing: CGFloat = 4
+    /// Vertical inset of the pill background inside the bar (UniConnect look).
+    static let tabPillVerticalInset: CGFloat = 3
     static let activeIndicatorHeight: CGFloat = 1.5
     static let activeIndicatorTrailingInset: CGFloat = 1
     static let selectedTabLeftSeparatorBottomInset: CGFloat = 1

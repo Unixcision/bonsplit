@@ -345,15 +345,31 @@ extension BonsplitConfiguration {
         public static let `default` = SplitButtonTooltips()
 
         public init(
-            newTerminal: String = "New Terminal",
-            newBrowser: String = "New Browser",
-            splitRight: String = "Split Right",
-            splitDown: String = "Split Down"
+            newTerminal: String? = nil,
+            newBrowser: String? = nil,
+            splitRight: String? = nil,
+            splitDown: String? = nil
         ) {
-            self.newTerminal = newTerminal
-            self.newBrowser = newBrowser
-            self.splitRight = splitRight
-            self.splitDown = splitDown
+            self.newTerminal = newTerminal ?? Bundle.module.localizedString(
+                forKey: "bonsplit.tooltip.newTerminal",
+                value: "New Terminal",
+                table: nil
+            )
+            self.newBrowser = newBrowser ?? Bundle.module.localizedString(
+                forKey: "bonsplit.tooltip.newBrowser",
+                value: "New Browser",
+                table: nil
+            )
+            self.splitRight = splitRight ?? Bundle.module.localizedString(
+                forKey: "bonsplit.tooltip.splitRight",
+                value: "Split Right",
+                table: nil
+            )
+            self.splitDown = splitDown ?? Bundle.module.localizedString(
+                forKey: "bonsplit.tooltip.splitDown",
+                value: "Split Down",
+                table: nil
+            )
         }
     }
 

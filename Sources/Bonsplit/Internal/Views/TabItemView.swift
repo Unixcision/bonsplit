@@ -198,7 +198,7 @@ struct TabItemView: View {
                         }
                     }
                     .saturation(saturation)
-                    .accessibilityLabel("Exit zoom")
+                    .accessibilityLabel(Self.localized("tabContext.exitZoom", defaultValue: "Exit Zoom"))
                     .tabBarButtonAnimationsDisabled()
                 }
             }
@@ -410,41 +410,48 @@ struct TabItemView: View {
 
     private var accessibilityValue: String {
         var parts: [String] = []
-        if tab.isLoading { parts.append("Loading") }
-        if tab.isPinned { parts.append("Pinned") }
-        if tab.showsNotificationBadge { parts.append("Unread") }
-        if tab.isDirty { parts.append("Modified") }
+        if tab.isLoading {
+            parts.append(Self.localized("tabContext.status.loadingAccessibility", defaultValue: "Loading"))
+        }
+        if tab.isPinned {
+            parts.append(Self.localized("tabContext.status.pinnedAccessibility", defaultValue: "Pinned"))
+        }
+        if tab.showsNotificationBadge {
+            parts.append(Self.localized("tabContext.status.unreadAccessibility", defaultValue: "Unread"))
+        }
+        if tab.isDirty {
+            parts.append(Self.localized("tabContext.status.modifiedAccessibility", defaultValue: "Modified"))
+        }
         if tab.isAudioMuted {
             parts.append(Bundle.module.localizedString(forKey: "tabContext.audioMutedAccessibility", value: "Muted", table: nil))
         }
-        if showsZoomIndicator { parts.append("Zoomed") }
+        if showsZoomIndicator {
+            parts.append(Self.localized("tabContext.status.zoomedAccessibility", defaultValue: "Zoomed"))
+        }
         return parts.joined(separator: ", ")
+    }
+
+    private static func localized(_ key: String, defaultValue: String) -> String {
+        Bundle.module.localizedString(forKey: key, value: defaultValue, table: nil)
     }
 
     // MARK: - Tab Background
 
+    /// Pill-shaped tab background (UniConnect): a continuous rounded rectangle inset
+    /// from the bar edges, no vertical separators between tabs.
     @ViewBuilder
     private var tabBackground: some View {
-        ZStack(alignment: .top) {
+        let shape = RoundedRectangle(cornerRadius: TabBarMetrics.tabCornerRadius, style: .continuous)
+        Group {
             if isSelected {
-                Rectangle()
-                    .fill(TabBarColors.activeTabBackground(for: appearance))
+                shape.fill(TabBarColors.activeTabBackground(for: appearance))
             } else if TabItemStyling.shouldShowHoverBackground(isHovered: isHovered, isSelected: isSelected) {
-                Rectangle()
-                    .fill(TabBarColors.hoveredTabBackground(for: appearance))
+                shape.fill(TabBarColors.hoveredTabBackground(for: appearance))
             } else {
                 Color.clear
             }
-
-            // Right border separator
-            HStack {
-                Spacer()
-                Rectangle()
-                    .fill(TabBarColors.separator(for: appearance))
-                    .frame(width: 1)
-                    .padding(.bottom, max(0, trailingSeparatorBottomInset))
-            }
         }
+        .padding(.vertical, TabBarMetrics.tabPillVerticalInset)
     }
 
     // MARK: - Close Button / Dirty Indicator
@@ -807,8 +814,9 @@ enum TabContextMenuBuilder {
         menu.autoenablesItems = false
 
         addAction(
-            title: localized("tabContext.renameTab", defaultValue: "Rename Tab…"),
+            title: localized("tabContext.renameTab", defaultValue: "Rename Window…"),
             action: .rename,
+            systemImage: "pencil",
             state: state,
             target: target,
             to: menu
@@ -816,47 +824,47 @@ enum TabContextMenuBuilder {
 
         if state.hasCustomTitle {
             addAction(
-                title: localized("tabContext.removeCustomTabName", defaultValue: "Remove Custom Tab Name"),
+                title: localized("tabContext.removeCustomTabName", defaultValue: "Remove Custom Window Name"),
                 action: .clearName,
+                systemImage: "pencil.slash",
                 state: state,
                 target: target,
                 to: menu
             )
         }
 
-        menu.addItem(.separator())
+        addSeparatorIfNeeded(to: menu)
 
-        addAction(
-            title: localized("tabContext.closeTabsToLeft", defaultValue: "Close Tabs to Left"),
-            action: .closeToLeft,
-            enabled: state.canCloseToLeft,
-            state: state,
-            target: target,
-            to: menu
-        )
-        addAction(
-            title: localized("tabContext.closeTabsToRight", defaultValue: "Close Tabs to Right"),
-            action: .closeToRight,
-            enabled: state.canCloseToRight,
-            state: state,
-            target: target,
-            to: menu
-        )
-        addAction(
-            title: localized("tabContext.closeOtherTabs", defaultValue: "Close Other Tabs"),
-            action: .closeOthers,
-            enabled: state.canCloseOthers,
-            state: state,
-            target: target,
-            to: menu
-        )
+        if state.canUpdateClaude {
+            addAction(
+                title: localized("tabContext.updateClaude", defaultValue: "Update Claude in This Window"),
+                action: .updateClaude,
+                systemImage: "arrow.down.app",
+                state: state,
+                target: target,
+                to: menu
+            )
+        }
 
-        menu.addItem(moveSubmenuItem(snapshot: snapshot, target: target))
+        if state.canForkConversation {
+            addAction(
+                title: localized("tabContext.forkConversation", defaultValue: "Fork Conversation"),
+                action: .forkConversation,
+                systemImage: "arrow.triangle.branch",
+                state: state,
+                target: target,
+                to: menu
+            )
+            menu.addItem(forkConversationSubmenuItem(state: state, target: target))
+        }
+
+        addSeparatorIfNeeded(to: menu)
 
         if state.isTerminal {
             addAction(
                 title: localized("command.moveTabToLeftPane.title", defaultValue: "Move to Left Pane"),
                 action: .moveToLeftPane,
+                systemImage: "arrow.left.to.line",
                 enabled: state.canMoveToLeftPane,
                 state: state,
                 target: target,
@@ -865,6 +873,7 @@ enum TabContextMenuBuilder {
             addAction(
                 title: localized("command.moveTabToRightPane.title", defaultValue: "Move to Right Pane"),
                 action: .moveToRightPane,
+                systemImage: "arrow.right.to.line",
                 enabled: state.canMoveToRightPane,
                 state: state,
                 target: target,
@@ -872,81 +881,27 @@ enum TabContextMenuBuilder {
             )
         }
 
-        if state.canForkConversation {
-            menu.addItem(.separator())
-            addAction(
-                title: localized("tabContext.forkConversation", defaultValue: "Fork Conversation"),
-                action: .forkConversation,
-                state: state,
-                target: target,
-                to: menu
-            )
-            menu.addItem(forkConversationSubmenuItem(state: state, target: target))
-        }
-
-        menu.addItem(.separator())
-
-        addAction(
-            title: localized("tabContext.newTerminalTabToRight", defaultValue: "New Terminal Tab to Right"),
-            action: .newTerminalToRight,
-            state: state,
-            target: target,
-            to: menu
-        )
-        addAction(
-            title: localized("tabContext.newBrowserTabToRight", defaultValue: "New Browser Tab to Right"),
-            action: .newBrowserToRight,
-            state: state,
-            target: target,
-            to: menu
-        )
-
-        if state.isBrowser {
-            menu.addItem(.separator())
-            addAction(
-                title: state.isAudioMuted
-                    ? localized("tabContext.unmuteTab", defaultValue: "Unmute Tab")
-                    : localized("tabContext.muteTab", defaultValue: "Mute Tab"),
-                action: .toggleAudioMute,
-                state: state,
-                target: target,
-                to: menu
-            )
-            addAction(
-                title: localized("tabContext.reloadTab", defaultValue: "Reload Tab"),
-                action: .reload,
-                state: state,
-                target: target,
-                to: menu
-            )
-            addAction(
-                title: localized("tabContext.duplicateTab", defaultValue: "Duplicate Tab"),
-                action: .duplicate,
-                state: state,
-                target: target,
-                to: menu
-            )
-        }
-
-        menu.addItem(.separator())
-
         if state.hasSplits {
             addAction(
                 title: state.isZoomed
                     ? localized("tabContext.exitZoom", defaultValue: "Exit Zoom")
                     : localized("tabContext.zoomPane", defaultValue: "Zoom Pane"),
                 action: .toggleZoom,
+                systemImage: state.isZoomed ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right",
                 state: state,
                 target: target,
                 to: menu
             )
         }
 
+        addSeparatorIfNeeded(to: menu)
+
         addAction(
             title: state.isPinned
-                ? localized("tabContext.unpinTab", defaultValue: "Unpin Tab")
-                : localized("tabContext.pinTab", defaultValue: "Pin Tab"),
+                ? localized("tabContext.unpinTab", defaultValue: "Unpin Window")
+                : localized("tabContext.pinTab", defaultValue: "Pin Window"),
             action: .togglePin,
+            systemImage: state.isPinned ? "pin.slash" : "pin",
             state: state,
             target: target,
             to: menu
@@ -954,8 +909,9 @@ enum TabContextMenuBuilder {
 
         if state.isUnread {
             addAction(
-                title: localized("tabContext.markTabAsRead", defaultValue: "Mark Tab as Read"),
+                title: localized("tabContext.markTabAsRead", defaultValue: "Mark Window as Read"),
                 action: .markAsRead,
+                systemImage: "envelope.open",
                 enabled: state.canMarkAsRead,
                 state: state,
                 target: target,
@@ -963,8 +919,9 @@ enum TabContextMenuBuilder {
             )
         } else {
             addAction(
-                title: localized("tabContext.markTabAsUnread", defaultValue: "Mark Tab as Unread"),
+                title: localized("tabContext.markTabAsUnread", defaultValue: "Mark Window as Unread"),
                 action: .markAsUnread,
+                systemImage: "envelope.badge",
                 enabled: state.canMarkAsUnread,
                 state: state,
                 target: target,
@@ -972,54 +929,63 @@ enum TabContextMenuBuilder {
             )
         }
 
-        menu.addItem(.separator())
+        addSeparatorIfNeeded(to: menu)
 
         addAction(
-            title: localized("command.copyIdentifiers.title", defaultValue: "Copy IDs"),
-            action: .copyIdentifiers,
+            title: localized("tabContext.closeTab", defaultValue: "Close Window"),
+            action: .close,
+            systemImage: "xmark",
+            enabled: !state.isPinned,
+            state: state,
+            target: target,
+            to: menu
+        )
+        addAction(
+            title: localized("tabContext.closeTabsToLeft", defaultValue: "Close Windows to Left"),
+            action: .closeToLeft,
+            systemImage: "xmark",
+            enabled: state.canCloseToLeft,
+            state: state,
+            target: target,
+            to: menu
+        )
+        addAction(
+            title: localized("tabContext.closeTabsToRight", defaultValue: "Close Windows to Right"),
+            action: .closeToRight,
+            systemImage: "xmark",
+            enabled: state.canCloseToRight,
+            state: state,
+            target: target,
+            to: menu
+        )
+        addAction(
+            title: localized("tabContext.closeOtherTabs", defaultValue: "Close Other Windows"),
+            action: .closeOthers,
+            systemImage: "xmark.rectangle.stack",
+            enabled: state.canCloseOthers,
             state: state,
             target: target,
             to: menu
         )
 
+        if state.canTerminateRemoteTmux {
+            addSeparatorIfNeeded(to: menu)
+            addAction(
+                title: localized("tabContext.terminateRemoteTmux", defaultValue: "End Remote tmux Session…"),
+                action: .terminateRemoteTmux,
+                systemImage: "xmark.octagon.fill",
+                state: state,
+                target: target,
+                to: menu
+            )
+        }
+
         return menu
     }
 
-    private static func moveSubmenuItem(
-        snapshot: TabContextMenuSnapshot,
-        target: TabContextMenuActionTarget
-    ) -> NSMenuItem {
-        let state = snapshot.state
-        let moveDestinations = snapshot.moveDestinationsProvider()
-        let item = NSMenuItem(
-            title: localized("tabContext.moveTab", defaultValue: "Move Tab"),
-            action: nil,
-            keyEquivalent: ""
-        )
-        let submenu = NSMenu()
-        submenu.autoenablesItems = false
-        addAction(
-            title: localized("command.moveTabToNewWorkspace.title", defaultValue: "Move Tab to New Workspace"),
-            action: .moveToNewWorkspace,
-            enabled: state.canMoveToNewWorkspace,
-            state: state,
-            target: target,
-            to: submenu
-        )
-        for destination in moveDestinations {
-            let destinationItem = NSMenuItem(
-                title: destination.title,
-                action: #selector(TabContextMenuActionTarget.performMoveDestination(_:)),
-                keyEquivalent: ""
-            )
-            destinationItem.target = target
-            destinationItem.representedObject = destination.id
-            destinationItem.isEnabled = destination.isEnabled
-            submenu.addItem(destinationItem)
-        }
-        item.submenu = submenu
-        item.isEnabled = state.canMoveToNewWorkspace || !moveDestinations.isEmpty
-        return item
+    private static func addSeparatorIfNeeded(to menu: NSMenu) {
+        guard !menu.items.isEmpty, menu.items.last?.isSeparatorItem != true else { return }
+        menu.addItem(.separator())
     }
 
     private static func forkConversationSubmenuItem(
@@ -1031,6 +997,7 @@ enum TabContextMenuBuilder {
             action: nil,
             keyEquivalent: ""
         )
+        item.image = NSImage(systemSymbolName: "arrow.triangle.branch", accessibilityDescription: nil)
         let submenu = NSMenu()
         submenu.autoenablesItems = false
         let defaultAction = state.forkConversationDefaultAction.isForkConversationDestination
@@ -1040,6 +1007,7 @@ enum TabContextMenuBuilder {
         addAction(
             title: localized("tabContext.forkConversation.right", defaultValue: "Right Split"),
             action: .forkConversationRight,
+            systemImage: "rectangle.split.2x1",
             state: state,
             target: target,
             to: submenu,
@@ -1048,6 +1016,7 @@ enum TabContextMenuBuilder {
         addAction(
             title: localized("tabContext.forkConversation.left", defaultValue: "Left Split"),
             action: .forkConversationLeft,
+            systemImage: "rectangle.split.2x1",
             state: state,
             target: target,
             to: submenu,
@@ -1056,6 +1025,7 @@ enum TabContextMenuBuilder {
         addAction(
             title: localized("tabContext.forkConversation.top", defaultValue: "Top Split"),
             action: .forkConversationTop,
+            systemImage: "rectangle.split.1x2",
             state: state,
             target: target,
             to: submenu,
@@ -1064,6 +1034,7 @@ enum TabContextMenuBuilder {
         addAction(
             title: localized("tabContext.forkConversation.bottom", defaultValue: "Bottom Split"),
             action: .forkConversationBottom,
+            systemImage: "rectangle.split.1x2",
             state: state,
             target: target,
             to: submenu,
@@ -1073,18 +1044,11 @@ enum TabContextMenuBuilder {
         addAction(
             title: localized("tabContext.forkConversation.newTab", defaultValue: "New Tab"),
             action: .forkConversationNewTab,
+            systemImage: "plus.rectangle.on.rectangle",
             state: state,
             target: target,
             to: submenu,
             stateValue: defaultAction == .forkConversationNewTab ? .on : .off
-        )
-        addAction(
-            title: localized("tabContext.forkConversation.newWorkspace", defaultValue: "New Workspace"),
-            action: .forkConversationNewWorkspace,
-            state: state,
-            target: target,
-            to: submenu,
-            stateValue: defaultAction == .forkConversationNewWorkspace ? .on : .off
         )
 
         item.submenu = submenu
@@ -1096,6 +1060,7 @@ enum TabContextMenuBuilder {
     private static func addAction(
         title: String,
         action: TabContextAction,
+        systemImage: String? = nil,
         enabled: Bool = true,
         state: TabContextMenuState,
         target: TabContextMenuActionTarget,
@@ -1111,6 +1076,9 @@ enum TabContextMenuBuilder {
         item.representedObject = action.rawValue
         item.isEnabled = enabled
         item.state = stateValue
+        if let systemImage {
+            item.image = NSImage(systemSymbolName: systemImage, accessibilityDescription: nil)
+        }
         if let shortcut = state.shortcuts[action] {
             applyShortcut(shortcut, to: item)
         }

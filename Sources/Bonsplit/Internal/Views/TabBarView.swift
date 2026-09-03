@@ -886,6 +886,8 @@ struct TabContextMenuState {
     let canMoveToLeftPane: Bool
     let canMoveToRightPane: Bool
     let canForkConversation: Bool
+    let canUpdateClaude: Bool
+    let canTerminateRemoteTmux: Bool
     let forkConversationDefaultAction: TabContextAction
     let isZoomed: Bool
     let hasSplits: Bool
@@ -1303,8 +1305,7 @@ struct TabBarView: View {
                 dlog("tab.select pane=\(pane.id.id.uuidString.prefix(5)) tab=\(tab.id.uuidString.prefix(5)) title=\"\(tab.title)\"")
 #endif
                 withTransaction(Transaction(animation: nil)) {
-                    pane.selectTab(tab.id)
-                    controller.focusPane(pane.id)
+                    controller.selectTab(TabID(id: tab.id))
                 }
             },
             onClose: { source in
@@ -1391,6 +1392,8 @@ struct TabBarView: View {
             canMoveToLeftPane: controller.adjacentPane(to: pane.id, direction: .left) != nil,
             canMoveToRightPane: controller.adjacentPane(to: pane.id, direction: .right) != nil,
             canForkConversation: controller.tabContextForkConversationAvailabilityProvider?(TabID(id: tab.id), pane.id) ?? false,
+            canUpdateClaude: controller.tabContextActionAvailabilityProvider?(TabID(id: tab.id), pane.id, .updateClaude) ?? false,
+            canTerminateRemoteTmux: controller.tabContextActionAvailabilityProvider?(TabID(id: tab.id), pane.id, .terminateRemoteTmux) ?? false,
             forkConversationDefaultAction: controller.tabContextForkConversationDefaultActionProvider?(TabID(id: tab.id), pane.id) ?? .defaultForkConversationDestination,
             isZoomed: splitViewController.zoomedPaneId == pane.id,
             hasSplits: splitViewController.rootNode.allPaneIds.count > 1,

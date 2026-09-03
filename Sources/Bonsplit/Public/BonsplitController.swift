@@ -87,6 +87,12 @@ public final class BonsplitController {
     /// fall back to `.forkConversationRight`.
     @ObservationIgnored public var tabContextForkConversationDefaultActionProvider: ((TabID, PaneID) -> TabContextAction)?
 
+    /// Host-provided availability for context actions whose semantics live outside Bonsplit.
+    ///
+    /// Return `true` only when the action is useful for the supplied tab. A missing
+    /// provider hides host-owned actions, keeping Bonsplit independent of app domains.
+    @ObservationIgnored public var tabContextActionAvailabilityProvider: ((TabID, PaneID, TabContextAction) -> Bool)?
+
     /// Called when the user explicitly requests to close a tab from the tab strip UI.
     /// Internal host-driven closes should not use this hook.
     @ObservationIgnored public var onTabCloseRequest: ((_ tabId: TabID, _ paneId: PaneID, _ source: TabCloseRequestSource) -> Void)?
@@ -570,7 +576,17 @@ public final class BonsplitController {
                 // Keep a placeholder tab so the original pane isn't left "tabless".
                 // This makes the empty side closable via tab close, and avoids apps
                 // needing to special-case empty panes.
-                sourcePane.addTab(TabItem(title: "Empty", icon: nil), select: true)
+                sourcePane.addTab(
+                    TabItem(
+                        title: Bundle.module.localizedString(
+                            forKey: "bonsplit.tab.empty",
+                            value: "Empty",
+                            table: nil
+                        ),
+                        icon: nil
+                    ),
+                    select: true
+                )
             } else if internalController.rootNode.allPaneIds.count > 1 {
                 // If the source pane is now empty, close it (unless it's also the split target).
                 internalController.closePane(sourcePane.id)

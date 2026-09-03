@@ -87,7 +87,13 @@ public struct DefaultEmptyPaneView: View {
                 .font(.system(size: 48))
                 .foregroundStyle(.tertiary)
 
-            Text("No Open Tabs")
+            Text(
+                Bundle.module.localizedString(
+                    forKey: "bonsplit.empty.noOpenTabs",
+                    value: "No Open Tabs",
+                    table: nil
+                )
+            )
                 .font(.headline)
                 .foregroundStyle(.secondary)
         }
