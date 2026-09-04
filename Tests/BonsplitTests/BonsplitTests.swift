@@ -1545,7 +1545,7 @@ final class BonsplitTests: XCTestCase {
     }
 
     @MainActor
-    func testTabContextMenuBuilderUsesHostActionsAndOmitsCrossWorkspaceMove() throws {
+    func testTabContextMenuBuilderKeepsHostActionsAndCrossWorkspaceMove() throws {
         let target = TabContextMenuActionTarget()
         var selectedAction: TabContextAction?
         var selectedDestinationId: String?
@@ -1587,9 +1587,23 @@ final class BonsplitTests: XCTestCase {
         )
 
         let menu = TabContextMenuBuilder.makeMenu(snapshot: snapshot, target: target)
-        XCTAssertEqual(moveDestinationRequestCount, 0)
-        XCTAssertNil(contextMenuItem(for: .move, in: menu))
-        XCTAssertNil(contextMenuItem(for: .copyIdentifiers, in: menu))
+        XCTAssertEqual(moveDestinationRequestCount, 1)
+        let moveItem = try XCTUnwrap(contextMenuItem(for: .move, in: menu))
+        XCTAssertNotNil(moveItem.image)
+        let moveSubmenu = try XCTUnwrap(moveItem.submenu)
+        XCTAssertNotNil(contextMenuItem(for: .moveToNewWorkspace, in: moveSubmenu))
+        XCTAssertFalse(try XCTUnwrap(contextMenuItem(for: .moveToLeftPane, in: moveSubmenu)).isEnabled)
+        XCTAssertTrue(try XCTUnwrap(contextMenuItem(for: .moveToRightPane, in: moveSubmenu)).isEnabled)
+        let destinationItem = try XCTUnwrap(
+            moveSubmenu.items.first { $0.representedObject as? String == "workspace:abc" }
+        )
+        XCTAssertFalse(destinationItem.isEnabled)
+        XCTAssertNotNil(destinationItem.image)
+
+        let copyItem = try XCTUnwrap(contextMenuItem(for: .copyIdentifiers, in: menu))
+        XCTAssertNotNil(copyItem.image)
+        XCTAssertNotNil(contextMenuItem(for: .newTerminalToRight, in: menu))
+        XCTAssertNotNil(contextMenuItem(for: .newBrowserToRight, in: menu))
         XCTAssertFalse(zip(menu.items, menu.items.dropFirst()).contains { pair in
             pair.0.isSeparatorItem && pair.1.isSeparatorItem
         })
@@ -1642,8 +1656,16 @@ final class BonsplitTests: XCTestCase {
         )
 
         let menu = TabContextMenuBuilder.makeMenu(snapshot: snapshot, target: target)
-        XCTAssertNil(contextMenuItem(for: .toggleAudioMute, in: menu))
-        XCTAssertNil(selectedAction)
+        let muteItem = try XCTUnwrap(contextMenuItem(for: .toggleAudioMute, in: menu))
+        XCTAssertEqual(
+            muteItem.title,
+            TabContextMenuBuilder.localized("tabContext.muteTab", defaultValue: "Mute Window")
+        )
+        XCTAssertNotNil(muteItem.image)
+        XCTAssertNotNil(contextMenuItem(for: .reload, in: menu)?.image)
+        XCTAssertNotNil(contextMenuItem(for: .duplicate, in: menu)?.image)
+        target.performContextAction(muteItem)
+        XCTAssertEqual(selectedAction, .toggleAudioMute)
     }
 
     @MainActor
@@ -1677,7 +1699,12 @@ final class BonsplitTests: XCTestCase {
 
         let menu = TabContextMenuBuilder.makeMenu(snapshot: snapshot, target: target)
 
-        XCTAssertNil(contextMenuItem(for: .toggleAudioMute, in: menu))
+        let unmuteItem = try XCTUnwrap(contextMenuItem(for: .toggleAudioMute, in: menu))
+        XCTAssertEqual(
+            unmuteItem.title,
+            TabContextMenuBuilder.localized("tabContext.unmuteTab", defaultValue: "Unmute Window")
+        )
+        XCTAssertNotNil(unmuteItem.image)
     }
 
     @MainActor
@@ -1726,10 +1753,11 @@ final class BonsplitTests: XCTestCase {
                 TabContextAction.forkConversationLeft.rawValue,
                 TabContextAction.forkConversationTop.rawValue,
                 TabContextAction.forkConversationBottom.rawValue,
-                TabContextAction.forkConversationNewTab.rawValue
+                TabContextAction.forkConversationNewTab.rawValue,
+                TabContextAction.forkConversationNewWorkspace.rawValue
             ]
         )
-        XCTAssertEqual(destinationItems.map(\.state), [.off, .on, .off, .off, .off])
+        XCTAssertEqual(destinationItems.map(\.state), [.off, .on, .off, .off, .off, .off])
 
         let newTabItem = try XCTUnwrap(
             destinationItems.first {
