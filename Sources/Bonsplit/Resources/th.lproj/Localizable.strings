@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "คัดลอกรหัส";
-"command.moveTabToNewWorkspace.title" = "ย้ายแท็บไปยังพื้นที่ทำงานใหม่";
-"tabContext.moveTab" = "ย้ายแท็บ";
+"command.moveTabToNewWorkspace.title" = "ย้ายหน้าต่างไปยังพื้นที่ทำงานใหม่";
+"tabContext.moveTab" = "ย้ายหน้าต่าง";
 "command.moveTabToLeftPane.title" = "ย้ายไปที่บานหน้าต่างด้านซ้าย";
 "command.moveTabToRightPane.title" = "ย้ายไปที่บานหน้าต่างด้านขวา";
 "tabContext.renameTab" = "เปลี่ยนชื่อหน้าต่าง...";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "ปิดหน้าต่างทางซ้าย";
 "tabContext.closeTabsToRight" = "ปิดหน้าต่างทางขวา";
 "tabContext.closeOtherTabs" = "ปิดหน้าต่างอื่น";
-"tabContext.newTerminalTabToRight" = "แท็บเทอร์มินัลใหม่ไปทางขวา";
-"tabContext.newBrowserTabToRight" = "แท็บเบราว์เซอร์ใหม่ไปทางขวา";
-"tabContext.reloadTab" = "โหลดแท็บซ้ำ";
-"tabContext.duplicateTab" = "แท็บซ้ำ";
-"tabContext.muteTab" = "แท็บปิดเสียง";
-"tabContext.unmuteTab" = "เปิดเสียงแท็บ";
+"tabContext.newTerminalTabToRight" = "หน้าต่างเทอร์มินัลใหม่ทางขวา";
+"tabContext.newBrowserTabToRight" = "หน้าต่างเบราว์เซอร์ใหม่ทางขวา";
+"tabContext.reloadTab" = "โหลดหน้าต่างซ้ำ";
+"tabContext.duplicateTab" = "ทำสำเนาหน้าต่าง";
+"tabContext.muteTab" = "ปิดเสียงหน้าต่าง";
+"tabContext.unmuteTab" = "เปิดเสียงหน้าต่าง";
 "tabContext.audioMutedAccessibility" = "ปิดเสียง";
 "tabContext.exitZoom" = "ออกจากการซูม";
 "tabContext.zoomPane" = "บานหน้าต่างซูม";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "แบ่งด้านซ้าย";
 "tabContext.forkConversation.top" = "แบ่งด้านบน";
 "tabContext.forkConversation.bottom" = "แบ่งด้านล่าง";
-"tabContext.forkConversation.newTab" = "แท็บใหม่";
+"tabContext.forkConversation.newTab" = "หน้าต่างใหม่";
 "tabContext.forkConversation.newWorkspace" = "พื้นที่ทำงานใหม่";
 "bonsplit.tooltip.newTerminal" = "เทอร์มินัลใหม่";
 "bonsplit.tooltip.newBrowser" = "เบราว์เซอร์ใหม่";

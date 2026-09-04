@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Kennungen kopieren";
-"command.moveTabToNewWorkspace.title" = "Tab in neuen Arbeitsbereich verschieben";
-"tabContext.moveTab" = "Tab verschieben";
+"command.moveTabToNewWorkspace.title" = "Fenster in neuen Arbeitsbereich verschieben";
+"tabContext.moveTab" = "Fenster verschieben";
 "command.moveTabToLeftPane.title" = "Zum linken Bereich wechseln";
 "command.moveTabToRightPane.title" = "Zum rechten Bereich wechseln";
 "tabContext.renameTab" = "Fenster umbenennen…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Fenster nach links schließen";
 "tabContext.closeTabsToRight" = "Fenster rechts schließen";
 "tabContext.closeOtherTabs" = "Andere Fenster schließen";
-"tabContext.newTerminalTabToRight" = "Neuer Terminal-Tab rechts";
-"tabContext.newBrowserTabToRight" = "Neuer Browser-Tab rechts";
-"tabContext.reloadTab" = "Tab neu laden";
-"tabContext.duplicateTab" = "Tab duplizieren";
-"tabContext.muteTab" = "Tab stummschalten";
-"tabContext.unmuteTab" = "Tab-Stummschaltung aufheben";
+"tabContext.newTerminalTabToRight" = "Neues Terminalfenster rechts";
+"tabContext.newBrowserTabToRight" = "Neues Browserfenster rechts";
+"tabContext.reloadTab" = "Fenster neu laden";
+"tabContext.duplicateTab" = "Fenster duplizieren";
+"tabContext.muteTab" = "Fenster stummschalten";
+"tabContext.unmuteTab" = "Stummschaltung des Fensters aufheben";
 "tabContext.audioMutedAccessibility" = "Stummgeschaltet";
 "tabContext.exitZoom" = "Zoom beenden";
 "tabContext.zoomPane" = "Bereich vergrößern";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Linke Teilung";
 "tabContext.forkConversation.top" = "Obere Teilung";
 "tabContext.forkConversation.bottom" = "Untere Teilung";
-"tabContext.forkConversation.newTab" = "Neuer Tab";
+"tabContext.forkConversation.newTab" = "Neues Fenster";
 "tabContext.forkConversation.newWorkspace" = "Neuer Arbeitsbereich";
 "bonsplit.tooltip.newTerminal" = "Neues Terminal";
 "bonsplit.tooltip.newBrowser" = "Neuer Browser";

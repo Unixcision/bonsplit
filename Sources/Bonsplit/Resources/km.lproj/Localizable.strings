@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "ចម្លងលេខសម្គាល់";
-"command.moveTabToNewWorkspace.title" = "ផ្លាស់ទីផ្ទាំងទៅកន្លែងធ្វើការថ្មី។";
-"tabContext.moveTab" = "ផ្លាស់ទីផ្ទាំង";
+"command.moveTabToNewWorkspace.title" = "ផ្លាស់ទីបង្អួចទៅកន្លែងធ្វើការថ្មី។";
+"tabContext.moveTab" = "ផ្លាស់ទីបង្អួច";
 "command.moveTabToLeftPane.title" = "ផ្លាស់ទីទៅផ្ទាំងខាងឆ្វេង";
 "command.moveTabToRightPane.title" = "ផ្លាស់ទីទៅផ្ទាំងខាងស្តាំ";
 "tabContext.renameTab" = "ប្តូរឈ្មោះបង្អួច…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "បិទវីនដូទៅខាងឆ្វេង";
 "tabContext.closeTabsToRight" = "បិទវីនដូទៅស្តាំ";
 "tabContext.closeOtherTabs" = "បិទបង្អួចផ្សេងទៀត";
-"tabContext.newTerminalTabToRight" = "ផ្ទាំងស្ថានីយថ្មីទៅស្តាំ";
-"tabContext.newBrowserTabToRight" = "ផ្ទាំងកម្មវិធីរុករកថ្មីទៅស្តាំ";
-"tabContext.reloadTab" = "ផ្ទុកផ្ទាំងឡើងវិញ";
-"tabContext.duplicateTab" = "ស្ទួនផ្ទាំង";
-"tabContext.muteTab" = "បិទ​ផ្ទាំង";
-"tabContext.unmuteTab" = "បើក​សំឡេង​ផ្ទាំង";
+"tabContext.newTerminalTabToRight" = "បង្អួចស្ថានីយថ្មីទៅស្តាំ";
+"tabContext.newBrowserTabToRight" = "បង្អួចកម្មវិធីរុករកថ្មីទៅស្តាំ";
+"tabContext.reloadTab" = "ផ្ទុកបង្អួចឡើងវិញ";
+"tabContext.duplicateTab" = "ស្ទួនបង្អួច";
+"tabContext.muteTab" = "បិទសំឡេងបង្អួច";
+"tabContext.unmuteTab" = "បើកសំឡេងបង្អួច";
 "tabContext.audioMutedAccessibility" = "បានបិទ";
 "tabContext.exitZoom" = "ចាកចេញពីការពង្រីក";
 "tabContext.zoomPane" = "ពង្រីកផ្ទាំង";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "បំបែកទៅខាងឆ្វេង";
 "tabContext.forkConversation.top" = "បំបែកទៅខាងលើ";
 "tabContext.forkConversation.bottom" = "បំបែកទៅខាងក្រោម";
-"tabContext.forkConversation.newTab" = "ផ្ទាំងថ្មី។";
+"tabContext.forkConversation.newTab" = "បង្អួចថ្មី។";
 "tabContext.forkConversation.newWorkspace" = "កន្លែងធ្វើការថ្មី។";
 "bonsplit.tooltip.newTerminal" = "ស្ថានីយថ្មី";
 "bonsplit.tooltip.newBrowser" = "កម្មវិធីរុករកថ្មី";

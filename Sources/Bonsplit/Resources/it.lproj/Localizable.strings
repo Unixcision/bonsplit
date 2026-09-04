@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Copia ID";
-"command.moveTabToNewWorkspace.title" = "Sposta la scheda nella nuova area di lavoro";
-"tabContext.moveTab" = "Sposta scheda";
+"command.moveTabToNewWorkspace.title" = "Sposta la finestra nella nuova area di lavoro";
+"tabContext.moveTab" = "Sposta finestra";
 "command.moveTabToLeftPane.title" = "Passa al riquadro sinistro";
 "command.moveTabToRightPane.title" = "Passa al riquadro destro";
 "tabContext.renameTab" = "Rinomina finestra…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Chiudi le finestre a sinistra";
 "tabContext.closeTabsToRight" = "Chiudi le finestre a destra";
 "tabContext.closeOtherTabs" = "Chiudi le altre finestre";
-"tabContext.newTerminalTabToRight" = "Nuova scheda Terminale a destra";
-"tabContext.newBrowserTabToRight" = "Nuova scheda del browser a destra";
-"tabContext.reloadTab" = "Ricarica scheda";
-"tabContext.duplicateTab" = "Duplica scheda";
-"tabContext.muteTab" = "Disattiva audio scheda";
-"tabContext.unmuteTab" = "Riattiva audio scheda";
+"tabContext.newTerminalTabToRight" = "Nuova finestra del terminale a destra";
+"tabContext.newBrowserTabToRight" = "Nuova finestra del browser a destra";
+"tabContext.reloadTab" = "Ricarica finestra";
+"tabContext.duplicateTab" = "Duplica finestra";
+"tabContext.muteTab" = "Disattiva audio finestra";
+"tabContext.unmuteTab" = "Riattiva audio finestra";
 "tabContext.audioMutedAccessibility" = "Disattivato";
 "tabContext.exitZoom" = "Esci dallo zoom";
 "tabContext.zoomPane" = "Ingrandisci riquadro";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Divisione a sinistra";
 "tabContext.forkConversation.top" = "Divisione in alto";
 "tabContext.forkConversation.bottom" = "Divisione in basso";
-"tabContext.forkConversation.newTab" = "Nuova scheda";
+"tabContext.forkConversation.newTab" = "Nuova finestra";
 "tabContext.forkConversation.newWorkspace" = "Nuovo spazio di lavoro";
 "bonsplit.tooltip.newTerminal" = "Nuovo terminale";
 "bonsplit.tooltip.newBrowser" = "Nuovo browser";

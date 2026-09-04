@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "ID 복사";
-"command.moveTabToNewWorkspace.title" = "탭을 새 작업공간으로 이동";
-"tabContext.moveTab" = "탭 이동";
+"command.moveTabToNewWorkspace.title" = "창을 새 작업공간으로 이동";
+"tabContext.moveTab" = "창 이동";
 "command.moveTabToLeftPane.title" = "왼쪽 창으로 이동";
 "command.moveTabToRightPane.title" = "오른쪽 창으로 이동";
 "tabContext.renameTab" = "창 이름 바꾸기…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "왼쪽 창 닫기";
 "tabContext.closeTabsToRight" = "오른쪽으로 창 닫기";
 "tabContext.closeOtherTabs" = "다른 창 닫기";
-"tabContext.newTerminalTabToRight" = "오른쪽의 새 터미널 탭";
-"tabContext.newBrowserTabToRight" = "오른쪽의 새 브라우저 탭";
-"tabContext.reloadTab" = "탭 새로고침";
-"tabContext.duplicateTab" = "탭 복제";
-"tabContext.muteTab" = "탭 음소거";
-"tabContext.unmuteTab" = "탭 음소거 해제";
+"tabContext.newTerminalTabToRight" = "오른쪽에 새 터미널 창";
+"tabContext.newBrowserTabToRight" = "오른쪽에 새 브라우저 창";
+"tabContext.reloadTab" = "창 새로고침";
+"tabContext.duplicateTab" = "창 복제";
+"tabContext.muteTab" = "창 음소거";
+"tabContext.unmuteTab" = "창 음소거 해제";
 "tabContext.audioMutedAccessibility" = "음소거됨";
 "tabContext.exitZoom" = "확대/축소 종료";
 "tabContext.zoomPane" = "창 확대";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "왼쪽 분할";
 "tabContext.forkConversation.top" = "위쪽 분할";
 "tabContext.forkConversation.bottom" = "아래쪽 분할";
-"tabContext.forkConversation.newTab" = "새 탭";
+"tabContext.forkConversation.newTab" = "새 창";
 "tabContext.forkConversation.newWorkspace" = "새 작업공간";
 "bonsplit.tooltip.newTerminal" = "새 터미널";
 "bonsplit.tooltip.newBrowser" = "새 브라우저";

@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "複製 ID";
-"command.moveTabToNewWorkspace.title" = "將標籤頁移至新工作區";
-"tabContext.moveTab" = "移動標籤頁";
+"command.moveTabToNewWorkspace.title" = "將視窗移至新工作區";
+"tabContext.moveTab" = "移動視窗";
 "command.moveTabToLeftPane.title" = "移至左窗格";
 "command.moveTabToRightPane.title" = "移至右窗格";
 "tabContext.renameTab" = "重新命名視窗...";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "關閉左側視窗";
 "tabContext.closeTabsToRight" = "關閉右側視窗";
 "tabContext.closeOtherTabs" = "關閉其他視窗";
-"tabContext.newTerminalTabToRight" = "在右側新增終端機標籤頁";
-"tabContext.newBrowserTabToRight" = "在右側新增瀏覽器標籤頁";
-"tabContext.reloadTab" = "重新載入標籤頁";
-"tabContext.duplicateTab" = "複製標籤頁";
-"tabContext.muteTab" = "將標籤頁靜音";
-"tabContext.unmuteTab" = "取消標籤頁靜音";
+"tabContext.newTerminalTabToRight" = "在右側新增終端機視窗";
+"tabContext.newBrowserTabToRight" = "在右側新增瀏覽器視窗";
+"tabContext.reloadTab" = "重新載入視窗";
+"tabContext.duplicateTab" = "複製視窗";
+"tabContext.muteTab" = "將視窗靜音";
+"tabContext.unmuteTab" = "取消視窗靜音";
 "tabContext.audioMutedAccessibility" = "靜音";
 "tabContext.exitZoom" = "退出縮放";
 "tabContext.zoomPane" = "縮放窗格";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "左側分割";
 "tabContext.forkConversation.top" = "上方分割";
 "tabContext.forkConversation.bottom" = "下方分割";
-"tabContext.forkConversation.newTab" = "新標籤頁";
+"tabContext.forkConversation.newTab" = "新視窗";
 "tabContext.forkConversation.newWorkspace" = "新工作區";
 "bonsplit.tooltip.newTerminal" = "新增終端機";
 "bonsplit.tooltip.newBrowser" = "新增瀏覽器";

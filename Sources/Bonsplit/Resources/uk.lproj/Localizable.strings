@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Копіювати ідентифікатори";
-"command.moveTabToNewWorkspace.title" = "Перемістити вкладку в нову робочу область";
-"tabContext.moveTab" = "Перемістити вкладку";
+"command.moveTabToNewWorkspace.title" = "Перемістити вікно в нову робочу область";
+"tabContext.moveTab" = "Перемістити вікно";
 "command.moveTabToLeftPane.title" = "Перейти до лівої панелі";
 "command.moveTabToRightPane.title" = "Перейти до правої панелі";
 "tabContext.renameTab" = "Перейменувати вікно…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Закрити вікна ліворуч";
 "tabContext.closeTabsToRight" = "Закрити вікна праворуч";
 "tabContext.closeOtherTabs" = "Закрити інші вікна";
-"tabContext.newTerminalTabToRight" = "Нова вкладка терміналу праворуч";
-"tabContext.newBrowserTabToRight" = "Нова вкладка браузера праворуч";
-"tabContext.reloadTab" = "Перезавантажити вкладку";
-"tabContext.duplicateTab" = "Дублювати вкладку";
-"tabContext.muteTab" = "Вимкнути звук вкладки";
-"tabContext.unmuteTab" = "Увімкнути звук вкладки";
+"tabContext.newTerminalTabToRight" = "Нове вікно термінала праворуч";
+"tabContext.newBrowserTabToRight" = "Нове вікно браузера праворуч";
+"tabContext.reloadTab" = "Перезавантажити вікно";
+"tabContext.duplicateTab" = "Дублювати вікно";
+"tabContext.muteTab" = "Вимкнути звук вікна";
+"tabContext.unmuteTab" = "Увімкнути звук вікна";
 "tabContext.audioMutedAccessibility" = "Вимкнено";
 "tabContext.exitZoom" = "Вийти з масштабування";
 "tabContext.zoomPane" = "Панель масштабування";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Розділити ліворуч";
 "tabContext.forkConversation.top" = "Розділити зверху";
 "tabContext.forkConversation.bottom" = "Розділити знизу";
-"tabContext.forkConversation.newTab" = "Нова вкладка";
+"tabContext.forkConversation.newTab" = "Нове вікно";
 "tabContext.forkConversation.newWorkspace" = "Нова робоча область";
 "bonsplit.tooltip.newTerminal" = "Новий термінал";
 "bonsplit.tooltip.newBrowser" = "Новий браузер";

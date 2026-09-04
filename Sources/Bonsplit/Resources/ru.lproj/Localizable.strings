@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Копировать идентификаторы";
-"command.moveTabToNewWorkspace.title" = "Переместить вкладку в новую рабочую область";
-"tabContext.moveTab" = "Переместить вкладку";
+"command.moveTabToNewWorkspace.title" = "Переместить окно в новую рабочую область";
+"tabContext.moveTab" = "Переместить окно";
 "command.moveTabToLeftPane.title" = "Перейти на левую панель";
 "command.moveTabToRightPane.title" = "Перейти на правую панель";
 "tabContext.renameTab" = "Переименовать окно…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Закрыть окна слева";
 "tabContext.closeTabsToRight" = "Закрыть окна справа";
 "tabContext.closeOtherTabs" = "Закрыть другие окна";
-"tabContext.newTerminalTabToRight" = "Новая вкладка терминала справа";
-"tabContext.newBrowserTabToRight" = "Новая вкладка браузера справа";
-"tabContext.reloadTab" = "Перезагрузить вкладку";
-"tabContext.duplicateTab" = "Дублировать вкладку";
-"tabContext.muteTab" = "Отключить звук вкладки";
-"tabContext.unmuteTab" = "Включить звук вкладки";
+"tabContext.newTerminalTabToRight" = "Новое окно терминала справа";
+"tabContext.newBrowserTabToRight" = "Новое окно браузера справа";
+"tabContext.reloadTab" = "Перезагрузить окно";
+"tabContext.duplicateTab" = "Дублировать окно";
+"tabContext.muteTab" = "Отключить звук окна";
+"tabContext.unmuteTab" = "Включить звук окна";
 "tabContext.audioMutedAccessibility" = "Без звука";
 "tabContext.exitZoom" = "Выход из масштабирования";
 "tabContext.zoomPane" = "Панель масштабирования";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Разделение слева";
 "tabContext.forkConversation.top" = "Разделение сверху";
 "tabContext.forkConversation.bottom" = "Разделение снизу";
-"tabContext.forkConversation.newTab" = "Новая вкладка";
+"tabContext.forkConversation.newTab" = "Новое окно";
 "tabContext.forkConversation.newWorkspace" = "Новая рабочая область";
 "bonsplit.tooltip.newTerminal" = "Новый терминал";
 "bonsplit.tooltip.newBrowser" = "Новый браузер";

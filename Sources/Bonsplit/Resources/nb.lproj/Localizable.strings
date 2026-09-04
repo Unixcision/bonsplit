@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Kopier ID-er";
-"command.moveTabToNewWorkspace.title" = "Flytt fane til nytt arbeidsområde";
-"tabContext.moveTab" = "Flytt fane";
+"command.moveTabToNewWorkspace.title" = "Flytt vindu til nytt arbeidsområde";
+"tabContext.moveTab" = "Flytt vindu";
 "command.moveTabToLeftPane.title" = "Flytt til venstre rute";
 "command.moveTabToRightPane.title" = "Flytt til høyre rute";
 "tabContext.renameTab" = "Gi nytt navn til vindu...";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Lukk vinduer til venstre";
 "tabContext.closeTabsToRight" = "Lukk vinduer til høyre";
 "tabContext.closeOtherTabs" = "Lukk andre vinduer";
-"tabContext.newTerminalTabToRight" = "Ny terminalfane til høyre";
-"tabContext.newBrowserTabToRight" = "Ny nettleserfane til høyre";
-"tabContext.reloadTab" = "Last inn fanen på nytt";
-"tabContext.duplicateTab" = "Dupliser fane";
-"tabContext.muteTab" = "Demp fane";
-"tabContext.unmuteTab" = "Slå på lyd for fane";
+"tabContext.newTerminalTabToRight" = "Nytt terminalvindu til høyre";
+"tabContext.newBrowserTabToRight" = "Nytt nettleservindu til høyre";
+"tabContext.reloadTab" = "Last inn vinduet på nytt";
+"tabContext.duplicateTab" = "Dupliser vindu";
+"tabContext.muteTab" = "Demp vindu";
+"tabContext.unmuteTab" = "Slå på lyd for vindu";
 "tabContext.audioMutedAccessibility" = "Dempet";
 "tabContext.exitZoom" = "Avslutt zoom";
 "tabContext.zoomPane" = "Zoom inn på rute";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Del til venstre";
 "tabContext.forkConversation.top" = "Del øverst";
 "tabContext.forkConversation.bottom" = "Del nederst";
-"tabContext.forkConversation.newTab" = "Ny fane";
+"tabContext.forkConversation.newTab" = "Nytt vindu";
 "tabContext.forkConversation.newWorkspace" = "Nytt arbeidsområde";
 "bonsplit.tooltip.newTerminal" = "Ny terminal";
 "bonsplit.tooltip.newBrowser" = "Ny nettleser";

@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "复制 ID";
-"command.moveTabToNewWorkspace.title" = "将选项卡移至新工作区";
-"tabContext.moveTab" = "移动选项卡";
+"command.moveTabToNewWorkspace.title" = "将窗口移至新工作区";
+"tabContext.moveTab" = "移动窗口";
 "command.moveTabToLeftPane.title" = "移至左窗格";
 "command.moveTabToRightPane.title" = "移至右窗格";
 "tabContext.renameTab" = "重命名窗口...";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "关闭左侧窗口";
 "tabContext.closeTabsToRight" = "关闭右侧窗口";
 "tabContext.closeOtherTabs" = "关闭其他窗口";
-"tabContext.newTerminalTabToRight" = "在右侧新建终端标签页";
-"tabContext.newBrowserTabToRight" = "在右侧新建浏览器标签页";
-"tabContext.reloadTab" = "重新加载选项卡";
-"tabContext.duplicateTab" = "复制标签页";
-"tabContext.muteTab" = "静音选项卡";
-"tabContext.unmuteTab" = "取消静音选项卡";
+"tabContext.newTerminalTabToRight" = "在右侧新建终端窗口";
+"tabContext.newBrowserTabToRight" = "在右侧新建浏览器窗口";
+"tabContext.reloadTab" = "重新加载窗口";
+"tabContext.duplicateTab" = "复制窗口";
+"tabContext.muteTab" = "静音窗口";
+"tabContext.unmuteTab" = "取消静音窗口";
 "tabContext.audioMutedAccessibility" = "静音";
 "tabContext.exitZoom" = "退出缩放";
 "tabContext.zoomPane" = "缩放窗格";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "左侧分屏";
 "tabContext.forkConversation.top" = "上方分屏";
 "tabContext.forkConversation.bottom" = "下方分屏";
-"tabContext.forkConversation.newTab" = "新标签页";
+"tabContext.forkConversation.newTab" = "新窗口";
 "tabContext.forkConversation.newWorkspace" = "新工作区";
 "bonsplit.tooltip.newTerminal" = "新建终端";
 "bonsplit.tooltip.newBrowser" = "新建浏览器";

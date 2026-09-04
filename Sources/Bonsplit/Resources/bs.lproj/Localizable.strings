@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Kopiraj ID-ove";
-"command.moveTabToNewWorkspace.title" = "Premjesti karticu u novi radni prostor";
-"tabContext.moveTab" = "Premjesti karticu";
+"command.moveTabToNewWorkspace.title" = "Premjesti prozor u novi radni prostor";
+"tabContext.moveTab" = "Premjesti prozor";
 "command.moveTabToLeftPane.title" = "Premjesti u lijevo okno";
 "command.moveTabToRightPane.title" = "Premjesti u desno okno";
 "tabContext.renameTab" = "Preimenuj prozor…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Zatvori prozore lijevo";
 "tabContext.closeTabsToRight" = "Zatvori prozore desno";
 "tabContext.closeOtherTabs" = "Zatvori ostale prozore";
-"tabContext.newTerminalTabToRight" = "Nova kartica terminala desno";
-"tabContext.newBrowserTabToRight" = "Nova kartica pretraživača desno";
-"tabContext.reloadTab" = "Ponovo učitaj karticu";
-"tabContext.duplicateTab" = "Dupliciraj karticu";
-"tabContext.muteTab" = "Isključi zvuk kartice";
-"tabContext.unmuteTab" = "Uključi zvuk kartice";
+"tabContext.newTerminalTabToRight" = "Novi prozor terminala desno";
+"tabContext.newBrowserTabToRight" = "Novi prozor pretraživača desno";
+"tabContext.reloadTab" = "Ponovo učitaj prozor";
+"tabContext.duplicateTab" = "Dupliciraj prozor";
+"tabContext.muteTab" = "Isključi zvuk prozora";
+"tabContext.unmuteTab" = "Uključi zvuk prozora";
 "tabContext.audioMutedAccessibility" = "Isključeno";
 "tabContext.exitZoom" = "Izađi iz zuma";
 "tabContext.zoomPane" = "Uvećaj okno";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Lijeva podjela";
 "tabContext.forkConversation.top" = "Gornja podjela";
 "tabContext.forkConversation.bottom" = "Donja podjela";
-"tabContext.forkConversation.newTab" = "Nova kartica";
+"tabContext.forkConversation.newTab" = "Novi prozor";
 "tabContext.forkConversation.newWorkspace" = "Novi radni prostor";
 "bonsplit.tooltip.newTerminal" = "Novi terminal";
 "bonsplit.tooltip.newBrowser" = "Novi preglednik";

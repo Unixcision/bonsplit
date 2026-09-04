@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Copy IDs";
-"command.moveTabToNewWorkspace.title" = "Move Tab to New Workspace";
-"tabContext.moveTab" = "Move Tab";
+"command.moveTabToNewWorkspace.title" = "Move Window to New Workspace";
+"tabContext.moveTab" = "Move Window";
 "command.moveTabToLeftPane.title" = "Move to Left Pane";
 "command.moveTabToRightPane.title" = "Move to Right Pane";
 "tabContext.renameTab" = "Rename Window…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Close Windows to Left";
 "tabContext.closeTabsToRight" = "Close Windows to Right";
 "tabContext.closeOtherTabs" = "Close Other Windows";
-"tabContext.newTerminalTabToRight" = "New Terminal Tab to Right";
-"tabContext.newBrowserTabToRight" = "New Browser Tab to Right";
-"tabContext.reloadTab" = "Reload Tab";
-"tabContext.duplicateTab" = "Duplicate Tab";
-"tabContext.muteTab" = "Mute Tab";
-"tabContext.unmuteTab" = "Unmute Tab";
+"tabContext.newTerminalTabToRight" = "New Terminal Window to Right";
+"tabContext.newBrowserTabToRight" = "New Browser Window to Right";
+"tabContext.reloadTab" = "Reload Window";
+"tabContext.duplicateTab" = "Duplicate Window";
+"tabContext.muteTab" = "Mute Window";
+"tabContext.unmuteTab" = "Unmute Window";
 "tabContext.audioMutedAccessibility" = "Muted";
 "tabContext.exitZoom" = "Exit Zoom";
 "tabContext.zoomPane" = "Zoom Pane";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Left Split";
 "tabContext.forkConversation.top" = "Top Split";
 "tabContext.forkConversation.bottom" = "Bottom Split";
-"tabContext.forkConversation.newTab" = "New Tab";
+"tabContext.forkConversation.newTab" = "New Window";
 "tabContext.forkConversation.newWorkspace" = "New Workspace";
 "bonsplit.tooltip.newTerminal" = "New Terminal";
 "bonsplit.tooltip.newBrowser" = "New Browser";

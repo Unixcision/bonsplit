@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Kimlikleri kopyala";
-"command.moveTabToNewWorkspace.title" = "Sekmeyi Yeni Çalışma Alanına Taşı";
-"tabContext.moveTab" = "Sekmeyi Taşı";
+"command.moveTabToNewWorkspace.title" = "Pencereyi Yeni Çalışma Alanına Taşı";
+"tabContext.moveTab" = "Pencereyi Taşı";
 "command.moveTabToLeftPane.title" = "Sol Bölmeye Taşı";
 "command.moveTabToRightPane.title" = "Sağ Bölmeye Taşı";
 "tabContext.renameTab" = "Pencereyi Yeniden Adlandır…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Soldaki Pencereleri Kapat";
 "tabContext.closeTabsToRight" = "Sağdaki Pencereleri Kapat";
 "tabContext.closeOtherTabs" = "Diğer Pencereleri Kapat";
-"tabContext.newTerminalTabToRight" = "Sağa Yeni Terminal Sekmesi";
-"tabContext.newBrowserTabToRight" = "Sağa Yeni Tarayıcı Sekmesi";
-"tabContext.reloadTab" = "Sekmeyi Yeniden Yükle";
-"tabContext.duplicateTab" = "Sekmeyi Kopyala";
-"tabContext.muteTab" = "Sekmenin Sesini Kapat";
-"tabContext.unmuteTab" = "Sekmenin Sesini Aç";
+"tabContext.newTerminalTabToRight" = "Sağa Yeni Terminal Penceresi";
+"tabContext.newBrowserTabToRight" = "Sağa Yeni Tarayıcı Penceresi";
+"tabContext.reloadTab" = "Pencereyi Yeniden Yükle";
+"tabContext.duplicateTab" = "Pencereyi Kopyala";
+"tabContext.muteTab" = "Pencerenin Sesini Kapat";
+"tabContext.unmuteTab" = "Pencerenin Sesini Aç";
 "tabContext.audioMutedAccessibility" = "Sessize alındı";
 "tabContext.exitZoom" = "Yakınlaştırmadan Çık";
 "tabContext.zoomPane" = "Yakınlaştırma Bölmesi";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Sola Böl";
 "tabContext.forkConversation.top" = "Yukarı Böl";
 "tabContext.forkConversation.bottom" = "Aşağı Böl";
-"tabContext.forkConversation.newTab" = "Yeni Sekme";
+"tabContext.forkConversation.newTab" = "Yeni Pencere";
 "tabContext.forkConversation.newWorkspace" = "Yeni Çalışma Alanı";
 "bonsplit.tooltip.newTerminal" = "Yeni Terminal";
 "bonsplit.tooltip.newBrowser" = "Yeni Tarayıcı";

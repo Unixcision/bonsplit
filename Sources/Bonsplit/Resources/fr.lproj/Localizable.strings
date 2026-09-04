@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Copier les identifiants";
-"command.moveTabToNewWorkspace.title" = "Déplacer l'onglet vers un nouvel espace de travail";
-"tabContext.moveTab" = "Déplacer l'onglet";
+"command.moveTabToNewWorkspace.title" = "Déplacer la fenêtre vers un nouvel espace de travail";
+"tabContext.moveTab" = "Déplacer la fenêtre";
 "command.moveTabToLeftPane.title" = "Déplacer vers le volet gauche";
 "command.moveTabToRightPane.title" = "Déplacer vers le volet droit";
 "tabContext.renameTab" = "Renommer la fenêtre…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Fermer les fenêtres à gauche";
 "tabContext.closeTabsToRight" = "Fermer les fenêtres à droite";
 "tabContext.closeOtherTabs" = "Fermer les autres fenêtres";
-"tabContext.newTerminalTabToRight" = "Nouvel onglet de terminal à droite";
-"tabContext.newBrowserTabToRight" = "Nouvel onglet du navigateur à droite";
-"tabContext.reloadTab" = "Recharger l’onglet";
-"tabContext.duplicateTab" = "Dupliquer l’onglet";
-"tabContext.muteTab" = "Couper le son de l’onglet";
-"tabContext.unmuteTab" = "Réactiver le son de l’onglet";
+"tabContext.newTerminalTabToRight" = "Nouvelle fenêtre de terminal à droite";
+"tabContext.newBrowserTabToRight" = "Nouvelle fenêtre de navigateur à droite";
+"tabContext.reloadTab" = "Recharger la fenêtre";
+"tabContext.duplicateTab" = "Dupliquer la fenêtre";
+"tabContext.muteTab" = "Couper le son de la fenêtre";
+"tabContext.unmuteTab" = "Réactiver le son de la fenêtre";
 "tabContext.audioMutedAccessibility" = "En sourdine";
 "tabContext.exitZoom" = "Quitter le zoom";
 "tabContext.zoomPane" = "Agrandir le volet";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Division à gauche";
 "tabContext.forkConversation.top" = "Division en haut";
 "tabContext.forkConversation.bottom" = "Division en bas";
-"tabContext.forkConversation.newTab" = "Nouvel onglet";
+"tabContext.forkConversation.newTab" = "Nouvelle fenêtre";
 "tabContext.forkConversation.newWorkspace" = "Nouvel espace de travail";
 "bonsplit.tooltip.newTerminal" = "Nouveau terminal";
 "bonsplit.tooltip.newBrowser" = "Nouveau navigateur";

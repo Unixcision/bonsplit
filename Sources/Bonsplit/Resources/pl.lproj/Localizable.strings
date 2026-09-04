@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Skopiuj identyfikatory";
-"command.moveTabToNewWorkspace.title" = "Przenieś kartę do nowego obszaru roboczego";
-"tabContext.moveTab" = "Przenieś zakładkę";
+"command.moveTabToNewWorkspace.title" = "Przenieś okno do nowego obszaru roboczego";
+"tabContext.moveTab" = "Przenieś okno";
 "command.moveTabToLeftPane.title" = "Przejdź do lewego panelu";
 "command.moveTabToRightPane.title" = "Przejdź do prawego panelu";
 "tabContext.renameTab" = "Zmień nazwę okna…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Zamknij okna po lewej stronie";
 "tabContext.closeTabsToRight" = "Zamknij okna w prawo";
 "tabContext.closeOtherTabs" = "Zamknij inne okna";
-"tabContext.newTerminalTabToRight" = "Nowa karta terminala po prawej";
-"tabContext.newBrowserTabToRight" = "Nowa karta przeglądarki po prawej stronie";
-"tabContext.reloadTab" = "Załaduj ponownie kartę";
-"tabContext.duplicateTab" = "Duplikuj kartę";
-"tabContext.muteTab" = "Wycisz kartę";
-"tabContext.unmuteTab" = "Wyłącz wyciszenie karty";
+"tabContext.newTerminalTabToRight" = "Nowe okno terminala po prawej";
+"tabContext.newBrowserTabToRight" = "Nowe okno przeglądarki po prawej stronie";
+"tabContext.reloadTab" = "Załaduj ponownie okno";
+"tabContext.duplicateTab" = "Duplikuj okno";
+"tabContext.muteTab" = "Wycisz okno";
+"tabContext.unmuteTab" = "Wyłącz wyciszenie okna";
 "tabContext.audioMutedAccessibility" = "Wyciszony";
 "tabContext.exitZoom" = "Wyłącz powiększenie";
 "tabContext.zoomPane" = "Okienko powiększenia";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Podział po lewej";
 "tabContext.forkConversation.top" = "Podział u góry";
 "tabContext.forkConversation.bottom" = "Podział u dołu";
-"tabContext.forkConversation.newTab" = "Nowa karta";
+"tabContext.forkConversation.newTab" = "Nowe okno";
 "tabContext.forkConversation.newWorkspace" = "Nowy obszar roboczy";
 "bonsplit.tooltip.newTerminal" = "Nowy terminal";
 "bonsplit.tooltip.newBrowser" = "Nowa przeglądarka";

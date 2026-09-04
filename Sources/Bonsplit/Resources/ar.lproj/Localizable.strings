@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "نسخ معرفات";
-"command.moveTabToNewWorkspace.title" = "انقل علامة التبويب إلى مساحة العمل الجديدة";
-"tabContext.moveTab" = "نقل علامة التبويب";
+"command.moveTabToNewWorkspace.title" = "نقل النافذة إلى مساحة عمل جديدة";
+"tabContext.moveTab" = "نقل النافذة";
 "command.moveTabToLeftPane.title" = "الانتقال إلى الجزء الأيسر";
 "command.moveTabToRightPane.title" = "الانتقال إلى الجزء الأيمن";
 "tabContext.renameTab" = "إعادة تسمية النافذة...";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "أغلق النوافذ إلى اليسار";
 "tabContext.closeTabsToRight" = "أغلق النوافذ إلى اليمين";
 "tabContext.closeOtherTabs" = "أغلق النوافذ الأخرى";
-"tabContext.newTerminalTabToRight" = "علامة تبويب طرفية جديدة إلى اليمين";
-"tabContext.newBrowserTabToRight" = "علامة تبويب متصفح جديدة إلى اليمين";
-"tabContext.reloadTab" = "إعادة تحميل علامة التبويب";
-"tabContext.duplicateTab" = "علامة تبويب مكررة";
-"tabContext.muteTab" = "كتم علامة التبويب";
-"tabContext.unmuteTab" = "إلغاء كتم علامة التبويب";
+"tabContext.newTerminalTabToRight" = "نافذة طرفية جديدة إلى اليمين";
+"tabContext.newBrowserTabToRight" = "نافذة متصفح جديدة إلى اليمين";
+"tabContext.reloadTab" = "إعادة تحميل النافذة";
+"tabContext.duplicateTab" = "تكرار النافذة";
+"tabContext.muteTab" = "كتم صوت النافذة";
+"tabContext.unmuteTab" = "إلغاء كتم صوت النافذة";
 "tabContext.audioMutedAccessibility" = "كتم الصوت";
 "tabContext.exitZoom" = "الخروج من التكبير";
 "tabContext.zoomPane" = "جزء التكبير";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "تقسيم إلى اليسار";
 "tabContext.forkConversation.top" = "تقسيم إلى الأعلى";
 "tabContext.forkConversation.bottom" = "تقسيم إلى الأسفل";
-"tabContext.forkConversation.newTab" = "علامة تبويب جديدة";
+"tabContext.forkConversation.newTab" = "نافذة جديدة";
 "tabContext.forkConversation.newWorkspace" = "مساحة عمل جديدة";
 "bonsplit.tooltip.newTerminal" = "طرفية جديدة";
 "bonsplit.tooltip.newBrowser" = "متصفح جديد";

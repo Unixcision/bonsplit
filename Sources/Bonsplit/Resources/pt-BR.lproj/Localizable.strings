@@ -1,6 +1,6 @@
 "command.copyIdentifiers.title" = "Copiar IDs";
-"command.moveTabToNewWorkspace.title" = "Mover guia para novo espaço de trabalho";
-"tabContext.moveTab" = "Mover guia";
+"command.moveTabToNewWorkspace.title" = "Mover janela para novo espaço de trabalho";
+"tabContext.moveTab" = "Mover janela";
 "command.moveTabToLeftPane.title" = "Mover para o painel esquerdo";
 "command.moveTabToRightPane.title" = "Mover para o painel direito";
 "tabContext.renameTab" = "Renomear janela…";
@@ -9,12 +9,12 @@
 "tabContext.closeTabsToLeft" = "Feche as janelas à esquerda";
 "tabContext.closeTabsToRight" = "Feche as janelas para a direita";
 "tabContext.closeOtherTabs" = "Fechar outras janelas";
-"tabContext.newTerminalTabToRight" = "Nova guia do terminal à direita";
-"tabContext.newBrowserTabToRight" = "Nova guia do navegador à direita";
-"tabContext.reloadTab" = "Recarregar guia";
-"tabContext.duplicateTab" = "Duplicar guia";
-"tabContext.muteTab" = "Silenciar guia";
-"tabContext.unmuteTab" = "Ativar som da guia";
+"tabContext.newTerminalTabToRight" = "Nova janela do terminal à direita";
+"tabContext.newBrowserTabToRight" = "Nova janela do navegador à direita";
+"tabContext.reloadTab" = "Recarregar janela";
+"tabContext.duplicateTab" = "Duplicar janela";
+"tabContext.muteTab" = "Silenciar janela";
+"tabContext.unmuteTab" = "Ativar som da janela";
 "tabContext.audioMutedAccessibility" = "Silenciado";
 "tabContext.exitZoom" = "Sair do zoom";
 "tabContext.zoomPane" = "Ampliar painel";
@@ -30,7 +30,7 @@
 "tabContext.forkConversation.left" = "Divisão à esquerda";
 "tabContext.forkConversation.top" = "Divisão superior";
 "tabContext.forkConversation.bottom" = "Divisão inferior";
-"tabContext.forkConversation.newTab" = "Nova guia";
+"tabContext.forkConversation.newTab" = "Nova janela";
 "tabContext.forkConversation.newWorkspace" = "Novo espaço de trabalho";
 "bonsplit.tooltip.newTerminal" = "Novo Terminal";
 "bonsplit.tooltip.newBrowser" = "Novo Navegador";

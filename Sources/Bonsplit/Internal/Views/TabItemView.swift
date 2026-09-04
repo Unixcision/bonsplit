@@ -835,6 +835,55 @@ enum TabContextMenuBuilder {
 
         addSeparatorIfNeeded(to: menu)
 
+        addAction(
+            title: localized("tabContext.newTerminalTabToRight", defaultValue: "New Terminal Window to Right"),
+            action: .newTerminalToRight,
+            systemImage: "terminal",
+            state: state,
+            target: target,
+            to: menu
+        )
+        addAction(
+            title: localized("tabContext.newBrowserTabToRight", defaultValue: "New Browser Window to Right"),
+            action: .newBrowserToRight,
+            systemImage: "globe",
+            state: state,
+            target: target,
+            to: menu
+        )
+
+        if state.isBrowser {
+            addSeparatorIfNeeded(to: menu)
+            addAction(
+                title: state.isAudioMuted
+                    ? localized("tabContext.unmuteTab", defaultValue: "Unmute Window")
+                    : localized("tabContext.muteTab", defaultValue: "Mute Window"),
+                action: .toggleAudioMute,
+                systemImage: state.isAudioMuted ? "speaker.wave.2" : "speaker.slash",
+                state: state,
+                target: target,
+                to: menu
+            )
+            addAction(
+                title: localized("tabContext.reloadTab", defaultValue: "Reload Window"),
+                action: .reload,
+                systemImage: "arrow.clockwise",
+                state: state,
+                target: target,
+                to: menu
+            )
+            addAction(
+                title: localized("tabContext.duplicateTab", defaultValue: "Duplicate Window"),
+                action: .duplicate,
+                systemImage: "plus.square.on.square",
+                state: state,
+                target: target,
+                to: menu
+            )
+        }
+
+        addSeparatorIfNeeded(to: menu)
+
         if state.canUpdateClaude {
             addAction(
                 title: localized("tabContext.updateClaude", defaultValue: "Update Claude in This Window"),
@@ -860,26 +909,7 @@ enum TabContextMenuBuilder {
 
         addSeparatorIfNeeded(to: menu)
 
-        if state.isTerminal {
-            addAction(
-                title: localized("command.moveTabToLeftPane.title", defaultValue: "Move to Left Pane"),
-                action: .moveToLeftPane,
-                systemImage: "arrow.left.to.line",
-                enabled: state.canMoveToLeftPane,
-                state: state,
-                target: target,
-                to: menu
-            )
-            addAction(
-                title: localized("command.moveTabToRightPane.title", defaultValue: "Move to Right Pane"),
-                action: .moveToRightPane,
-                systemImage: "arrow.right.to.line",
-                enabled: state.canMoveToRightPane,
-                state: state,
-                target: target,
-                to: menu
-            )
-        }
+        menu.addItem(moveSubmenuItem(snapshot: snapshot, target: target))
 
         if state.hasSplits {
             addAction(
@@ -928,6 +958,17 @@ enum TabContextMenuBuilder {
                 to: menu
             )
         }
+
+        addSeparatorIfNeeded(to: menu)
+
+        addAction(
+            title: localized("command.copyIdentifiers.title", defaultValue: "Copy IDs"),
+            action: .copyIdentifiers,
+            systemImage: "number",
+            state: state,
+            target: target,
+            to: menu
+        )
 
         addSeparatorIfNeeded(to: menu)
 
@@ -981,6 +1022,74 @@ enum TabContextMenuBuilder {
         }
 
         return menu
+    }
+
+    private static func moveSubmenuItem(
+        snapshot: TabContextMenuSnapshot,
+        target: TabContextMenuActionTarget
+    ) -> NSMenuItem {
+        let state = snapshot.state
+        let moveDestinations = snapshot.moveDestinationsProvider()
+        let item = NSMenuItem(
+            title: localized("tabContext.moveTab", defaultValue: "Move Window"),
+            action: nil,
+            keyEquivalent: ""
+        )
+        item.image = NSImage(systemSymbolName: "arrow.up.and.down.and.arrow.left.and.right", accessibilityDescription: nil)
+        item.representedObject = TabContextAction.move.rawValue
+
+        let submenu = NSMenu()
+        submenu.autoenablesItems = false
+        addAction(
+            title: localized("command.moveTabToNewWorkspace.title", defaultValue: "Move Window to New Workspace"),
+            action: .moveToNewWorkspace,
+            systemImage: "macwindow.badge.plus",
+            enabled: state.canMoveToNewWorkspace,
+            state: state,
+            target: target,
+            to: submenu
+        )
+
+        if state.isTerminal {
+            addAction(
+                title: localized("command.moveTabToLeftPane.title", defaultValue: "Move to Left Pane"),
+                action: .moveToLeftPane,
+                systemImage: "arrow.left.to.line",
+                enabled: state.canMoveToLeftPane,
+                state: state,
+                target: target,
+                to: submenu
+            )
+            addAction(
+                title: localized("command.moveTabToRightPane.title", defaultValue: "Move to Right Pane"),
+                action: .moveToRightPane,
+                systemImage: "arrow.right.to.line",
+                enabled: state.canMoveToRightPane,
+                state: state,
+                target: target,
+                to: submenu
+            )
+        }
+
+        if !moveDestinations.isEmpty {
+            addSeparatorIfNeeded(to: submenu)
+        }
+        for destination in moveDestinations {
+            let destinationItem = NSMenuItem(
+                title: destination.title,
+                action: #selector(TabContextMenuActionTarget.performMoveDestination(_:)),
+                keyEquivalent: ""
+            )
+            destinationItem.target = target
+            destinationItem.representedObject = destination.id
+            destinationItem.image = NSImage(systemSymbolName: "shippingbox", accessibilityDescription: nil)
+            destinationItem.isEnabled = destination.isEnabled
+            submenu.addItem(destinationItem)
+        }
+
+        item.submenu = submenu
+        item.isEnabled = submenu.items.contains { !$0.isSeparatorItem && $0.isEnabled }
+        return item
     }
 
     private static func addSeparatorIfNeeded(to menu: NSMenu) {
@@ -1042,13 +1151,22 @@ enum TabContextMenuBuilder {
         )
         submenu.addItem(.separator())
         addAction(
-            title: localized("tabContext.forkConversation.newTab", defaultValue: "New Tab"),
+            title: localized("tabContext.forkConversation.newTab", defaultValue: "New Window"),
             action: .forkConversationNewTab,
             systemImage: "plus.rectangle.on.rectangle",
             state: state,
             target: target,
             to: submenu,
             stateValue: defaultAction == .forkConversationNewTab ? .on : .off
+        )
+        addAction(
+            title: localized("tabContext.forkConversation.newWorkspace", defaultValue: "New Workspace"),
+            action: .forkConversationNewWorkspace,
+            systemImage: "macwindow.badge.plus",
+            state: state,
+            target: target,
+            to: submenu,
+            stateValue: defaultAction == .forkConversationNewWorkspace ? .on : .off
         )
 
         item.submenu = submenu
@@ -1091,7 +1209,7 @@ enum TabContextMenuBuilder {
         item.keyEquivalentModifierMask = shortcut.modifiers.nsMenuModifierMask
     }
 
-    private static func localized(_ key: String, defaultValue: String) -> String {
+    static func localized(_ key: String, defaultValue: String) -> String {
         Bundle.module.localizedString(forKey: key, value: defaultValue, table: nil)
     }
 }
