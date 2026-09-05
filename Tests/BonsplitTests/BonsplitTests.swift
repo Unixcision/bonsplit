@@ -1572,7 +1572,8 @@ final class BonsplitTests: XCTestCase {
             hasSplits: true,
             shortcuts: [
                 .close: KeyboardShortcut("w", modifiers: .command)
-            ]
+            ],
+            policy: .standard
         )
         var moveDestinationRequestCount = 0
         let snapshot = TabContextMenuSnapshot(
@@ -1650,7 +1651,8 @@ final class BonsplitTests: XCTestCase {
                 forkConversationDefaultAction: .forkConversationRight,
                 isZoomed: false,
                 hasSplits: false,
-                shortcuts: [:]
+                shortcuts: [:],
+                policy: .standard
             ),
             moveDestinationsProvider: { [] }
         )
@@ -1692,7 +1694,8 @@ final class BonsplitTests: XCTestCase {
                 forkConversationDefaultAction: .forkConversationRight,
                 isZoomed: false,
                 hasSplits: false,
-                shortcuts: [:]
+                shortcuts: [:],
+                policy: .standard
             ),
             moveDestinationsProvider: { [] }
         )
@@ -1731,7 +1734,8 @@ final class BonsplitTests: XCTestCase {
             forkConversationDefaultAction: .forkConversationLeft,
             isZoomed: false,
             hasSplits: false,
-            shortcuts: [:]
+            shortcuts: [:],
+            policy: .standard
         )
         let snapshot = TabContextMenuSnapshot(
             tabId: UUID(),
@@ -1953,6 +1957,7 @@ final class BonsplitTests: XCTestCase {
     @MainActor
     func testTabBarVisibilityDefaultsToAlways() throws {
         XCTAssertEqual(BonsplitConfiguration().tabBarVisibility, .always)
+        XCTAssertEqual(BonsplitConfiguration().tabContextMenuPolicy, .standard)
         XCTAssertTrue(try XCTUnwrap(renderedPaneContainerHasTabBar(tabCount: 0, visibility: .always)))
         XCTAssertTrue(try XCTUnwrap(renderedPaneContainerHasTabBar(tabCount: 1, visibility: .always)))
         XCTAssertTrue(try XCTUnwrap(renderedPaneContainerHasTabBar(tabCount: 2, visibility: .always)))

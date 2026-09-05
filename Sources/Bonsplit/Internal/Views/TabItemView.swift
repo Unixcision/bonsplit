@@ -833,53 +833,55 @@ enum TabContextMenuBuilder {
             )
         }
 
-        addSeparatorIfNeeded(to: menu)
-
-        addAction(
-            title: localized("tabContext.newTerminalTabToRight", defaultValue: "New Terminal Window to Right"),
-            action: .newTerminalToRight,
-            systemImage: "terminal",
-            state: state,
-            target: target,
-            to: menu
-        )
-        addAction(
-            title: localized("tabContext.newBrowserTabToRight", defaultValue: "New Browser Window to Right"),
-            action: .newBrowserToRight,
-            systemImage: "globe",
-            state: state,
-            target: target,
-            to: menu
-        )
-
-        if state.isBrowser {
+        if state.policy == .standard {
             addSeparatorIfNeeded(to: menu)
+
             addAction(
-                title: state.isAudioMuted
-                    ? localized("tabContext.unmuteTab", defaultValue: "Unmute Window")
-                    : localized("tabContext.muteTab", defaultValue: "Mute Window"),
-                action: .toggleAudioMute,
-                systemImage: state.isAudioMuted ? "speaker.wave.2" : "speaker.slash",
+                title: localized("tabContext.newTerminalTabToRight", defaultValue: "New Terminal Window to Right"),
+                action: .newTerminalToRight,
+                systemImage: "terminal",
                 state: state,
                 target: target,
                 to: menu
             )
             addAction(
-                title: localized("tabContext.reloadTab", defaultValue: "Reload Window"),
-                action: .reload,
-                systemImage: "arrow.clockwise",
+                title: localized("tabContext.newBrowserTabToRight", defaultValue: "New Browser Window to Right"),
+                action: .newBrowserToRight,
+                systemImage: "globe",
                 state: state,
                 target: target,
                 to: menu
             )
-            addAction(
-                title: localized("tabContext.duplicateTab", defaultValue: "Duplicate Window"),
-                action: .duplicate,
-                systemImage: "plus.square.on.square",
-                state: state,
-                target: target,
-                to: menu
-            )
+
+            if state.isBrowser {
+                addSeparatorIfNeeded(to: menu)
+                addAction(
+                    title: state.isAudioMuted
+                        ? localized("tabContext.unmuteTab", defaultValue: "Unmute Window")
+                        : localized("tabContext.muteTab", defaultValue: "Mute Window"),
+                    action: .toggleAudioMute,
+                    systemImage: state.isAudioMuted ? "speaker.wave.2" : "speaker.slash",
+                    state: state,
+                    target: target,
+                    to: menu
+                )
+                addAction(
+                    title: localized("tabContext.reloadTab", defaultValue: "Reload Window"),
+                    action: .reload,
+                    systemImage: "arrow.clockwise",
+                    state: state,
+                    target: target,
+                    to: menu
+                )
+                addAction(
+                    title: localized("tabContext.duplicateTab", defaultValue: "Duplicate Window"),
+                    action: .duplicate,
+                    systemImage: "plus.square.on.square",
+                    state: state,
+                    target: target,
+                    to: menu
+                )
+            }
         }
 
         addSeparatorIfNeeded(to: menu)
@@ -896,20 +898,43 @@ enum TabContextMenuBuilder {
         }
 
         if state.canForkConversation {
-            addAction(
-                title: localized("tabContext.forkConversation", defaultValue: "Fork Conversation"),
-                action: .forkConversation,
-                systemImage: "arrow.triangle.branch",
-                state: state,
-                target: target,
-                to: menu
-            )
+            if state.policy == .standard {
+                addAction(
+                    title: localized("tabContext.forkConversation", defaultValue: "Fork Conversation"),
+                    action: .forkConversation,
+                    systemImage: "arrow.triangle.branch",
+                    state: state,
+                    target: target,
+                    to: menu
+                )
+            }
             menu.addItem(forkConversationSubmenuItem(state: state, target: target))
         }
 
         addSeparatorIfNeeded(to: menu)
 
-        menu.addItem(moveSubmenuItem(snapshot: snapshot, target: target))
+        if state.policy == .standard {
+            menu.addItem(moveSubmenuItem(snapshot: snapshot, target: target))
+        } else if state.isTerminal {
+            addAction(
+                title: localized("command.moveTabToLeftPane.title", defaultValue: "Move to Left Pane"),
+                action: .moveToLeftPane,
+                systemImage: "arrow.left.to.line",
+                enabled: state.canMoveToLeftPane,
+                state: state,
+                target: target,
+                to: menu
+            )
+            addAction(
+                title: localized("command.moveTabToRightPane.title", defaultValue: "Move to Right Pane"),
+                action: .moveToRightPane,
+                systemImage: "arrow.right.to.line",
+                enabled: state.canMoveToRightPane,
+                state: state,
+                target: target,
+                to: menu
+            )
+        }
 
         if state.hasSplits {
             addAction(
@@ -959,16 +984,18 @@ enum TabContextMenuBuilder {
             )
         }
 
-        addSeparatorIfNeeded(to: menu)
+        if state.policy == .standard {
+            addSeparatorIfNeeded(to: menu)
 
-        addAction(
-            title: localized("command.copyIdentifiers.title", defaultValue: "Copy IDs"),
-            action: .copyIdentifiers,
-            systemImage: "number",
-            state: state,
-            target: target,
-            to: menu
-        )
+            addAction(
+                title: localized("command.copyIdentifiers.title", defaultValue: "Copy IDs"),
+                action: .copyIdentifiers,
+                systemImage: "number",
+                state: state,
+                target: target,
+                to: menu
+            )
+        }
 
         addSeparatorIfNeeded(to: menu)
 
@@ -1109,9 +1136,13 @@ enum TabContextMenuBuilder {
         item.image = NSImage(systemSymbolName: "arrow.triangle.branch", accessibilityDescription: nil)
         let submenu = NSMenu()
         submenu.autoenablesItems = false
-        let defaultAction = state.forkConversationDefaultAction.isForkConversationDestination
+        var defaultAction = state.forkConversationDefaultAction.isForkConversationDestination
             ? state.forkConversationDefaultAction
             : .defaultForkConversationDestination
+        if state.policy == .workspaceFocused,
+           defaultAction == .forkConversationNewWorkspace {
+            defaultAction = .defaultForkConversationDestination
+        }
 
         addAction(
             title: localized("tabContext.forkConversation.right", defaultValue: "Right Split"),
@@ -1159,15 +1190,17 @@ enum TabContextMenuBuilder {
             to: submenu,
             stateValue: defaultAction == .forkConversationNewTab ? .on : .off
         )
-        addAction(
-            title: localized("tabContext.forkConversation.newWorkspace", defaultValue: "New Workspace"),
-            action: .forkConversationNewWorkspace,
-            systemImage: "macwindow.badge.plus",
-            state: state,
-            target: target,
-            to: submenu,
-            stateValue: defaultAction == .forkConversationNewWorkspace ? .on : .off
-        )
+        if state.policy == .standard {
+            addAction(
+                title: localized("tabContext.forkConversation.newWorkspace", defaultValue: "New Workspace"),
+                action: .forkConversationNewWorkspace,
+                systemImage: "macwindow.badge.plus",
+                state: state,
+                target: target,
+                to: submenu,
+                stateValue: defaultAction == .forkConversationNewWorkspace ? .on : .off
+            )
+        }
 
         item.submenu = submenu
         item.isEnabled = true

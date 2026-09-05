@@ -74,6 +74,9 @@ public struct BonsplitConfiguration: Sendable {
     /// Controls when pane tab bars are shown
     public var tabBarVisibility: TabBarVisibility
 
+    /// Controls which actions are presented in each tab's context menu.
+    public var tabContextMenuPolicy: TabContextMenuPolicy
+
     // MARK: - Appearance
 
     /// Tab bar appearance customization
@@ -107,6 +110,7 @@ public struct BonsplitConfiguration: Sendable {
         contentViewLifecycle: ContentViewLifecycle = .recreateOnSwitch,
         newTabPosition: NewTabPosition = .current,
         tabBarVisibility: TabBarVisibility = .always,
+        tabContextMenuPolicy: TabContextMenuPolicy = .standard,
         appearance: Appearance = .default
     ) {
         self.allowSplits = allowSplits
@@ -118,6 +122,7 @@ public struct BonsplitConfiguration: Sendable {
         self.contentViewLifecycle = contentViewLifecycle
         self.newTabPosition = newTabPosition
         self.tabBarVisibility = tabBarVisibility
+        self.tabContextMenuPolicy = tabContextMenuPolicy
         self.appearance = appearance
     }
 }
