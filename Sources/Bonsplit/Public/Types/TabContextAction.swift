@@ -20,6 +20,10 @@ public enum TabContextAction: String, CaseIterable, Sendable {
     case duplicate
     case toggleAudioMute
     case togglePin
+    /// Moves the tab one slot earlier within its pinned/unpinned group.
+    case moveLeft
+    /// Moves the tab one slot later within its pinned/unpinned group.
+    case moveRight
     case markAsRead
     case markAsUnread
     case toggleZoom

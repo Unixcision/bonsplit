@@ -952,6 +952,23 @@ enum TabContextMenuBuilder {
         addSeparatorIfNeeded(to: menu)
 
         addAction(
+            title: localized("tabContext.moveTabLeft", defaultValue: "Move Left"),
+            action: .moveLeft,
+            systemImage: "arrow.left",
+            state: state,
+            target: target,
+            to: menu
+        )
+        addAction(
+            title: localized("tabContext.moveTabRight", defaultValue: "Move Right"),
+            action: .moveRight,
+            systemImage: "arrow.right",
+            state: state,
+            target: target,
+            to: menu
+        )
+
+        addAction(
             title: state.isPinned
                 ? localized("tabContext.unpinTab", defaultValue: "Unpin Window")
                 : localized("tabContext.pinTab", defaultValue: "Pin Window"),

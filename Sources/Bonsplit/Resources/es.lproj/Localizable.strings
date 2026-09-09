@@ -20,6 +20,8 @@
 "tabContext.zoomPane" = "Ampliar panel";
 "tabContext.unpinTab" = "Desfijar ventana";
 "tabContext.pinTab" = "Fijar ventana";
+"tabContext.moveTabLeft" = "Mover a la izquierda";
+"tabContext.moveTabRight" = "Mover a la derecha";
 "tabContext.markTabAsRead" = "Marcar ventana como leída";
 "tabContext.markTabAsUnread" = "Marcar ventana como no leída";
 "tabContext.updateClaude" = "Actualizar Claude en esta ventana";
