@@ -73,6 +73,8 @@ struct TabItemView: View {
     let allowsClose: Bool
     let contextMenuState: TabContextMenuState
     let moveDestinationsProvider: () -> [TabContextMoveDestination]
+    /// The host's own icon for this tab, or `nil` for Bonsplit's default.
+    var iconViewProvider: @MainActor (TabIconRequest) -> AnyView? = { _ in nil }
     let onSelect: () -> Void
     let onClose: (TabCloseRequestSource) -> Void
     let onZoomToggle: () -> Void
@@ -104,7 +106,18 @@ struct TabItemView: View {
                 let faviconImage = renderedFaviconImage ?? tab.iconImageData.flatMap { NSImage(data: $0) }
 
                 Group {
-                    if tab.isLoading {
+                    if let hostIcon = iconViewProvider(
+                        TabIconRequest(
+                            tabId: TabID(id: tab.id),
+                            icon: tab.icon,
+                            isLoading: tab.isLoading,
+                            size: iconSlotSize,
+                            tint: iconTintColor,
+                            isSelected: isSelected
+                        )
+                    ) {
+                        hostIcon
+                    } else if tab.isLoading {
                         // Slightly smaller than the icon slot so it reads cleaner at tab scale.
                         TabLoadingSpinner(size: iconSlotSize * 0.86, color: iconTintColor)
                     } else if let image = faviconImage {

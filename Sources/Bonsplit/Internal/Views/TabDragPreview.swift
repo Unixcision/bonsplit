@@ -7,7 +7,8 @@ struct TabDragPreview: View {
 
     var body: some View {
         HStack(spacing: TabBarMetrics.contentSpacing) {
-            if let iconName = tab.icon {
+            // An icon string with a scheme is the host's own artwork, not an SF Symbol name.
+            if let iconName = tab.icon, !iconName.contains(":") {
                 Image(systemName: iconName)
                     .font(.system(size: TabBarMetrics.iconSize))
                     .foregroundStyle(TabBarColors.activeText(for: appearance))

@@ -77,6 +77,12 @@ public final class BonsplitController {
     /// Host-provided destinations for the tab context menu's Move Tab submenu.
     @ObservationIgnored public var tabContextMoveDestinationsProvider: ((TabID, PaneID) -> [TabContextMoveDestination])?
 
+    /// Host-provided view for a tab's icon slot. Return `nil` to keep Bonsplit's default icon.
+    ///
+    /// The provider runs while tab views are laid out, so it must be cheap and must not mutate
+    /// state. It is the host's way to show its own artwork or activity animation in a tab.
+    @ObservationIgnored public var tabIconViewProvider: (@MainActor (TabIconRequest) -> AnyView?)?
+
     /// Host-provided synchronous check that decides whether the tab context menu should
     /// surface a "Fork Conversation" action for the tab (e.g. an active forkable agent
     /// session). Return `true` to enable the item, `false` (or omit the provider) to hide it.
