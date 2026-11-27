@@ -888,6 +888,8 @@ struct TabContextMenuState {
     let canForkConversation: Bool
     let canUpdateClaude: Bool
     let canTerminateRemoteTmux: Bool
+    /// The tab is a host window bound to a tmux session it can be re-bound to.
+    var canChangeTmuxSession: Bool = false
     let forkConversationDefaultAction: TabContextAction
     let isZoomed: Bool
     let hasSplits: Bool
@@ -1398,6 +1400,7 @@ struct TabBarView: View {
             canForkConversation: controller.tabContextForkConversationAvailabilityProvider?(TabID(id: tab.id), pane.id) ?? false,
             canUpdateClaude: controller.tabContextActionAvailabilityProvider?(TabID(id: tab.id), pane.id, .updateClaude) ?? false,
             canTerminateRemoteTmux: controller.tabContextActionAvailabilityProvider?(TabID(id: tab.id), pane.id, .terminateRemoteTmux) ?? false,
+            canChangeTmuxSession: controller.tabContextActionAvailabilityProvider?(TabID(id: tab.id), pane.id, .changeTmuxSession) ?? false,
             forkConversationDefaultAction: controller.tabContextForkConversationDefaultActionProvider?(TabID(id: tab.id), pane.id) ?? .defaultForkConversationDestination,
             isZoomed: splitViewController.zoomedPaneId == pane.id,
             hasSplits: splitViewController.rootNode.allPaneIds.count > 1,

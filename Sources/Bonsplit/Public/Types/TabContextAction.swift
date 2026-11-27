@@ -30,6 +30,7 @@ public enum TabContextAction: String, CaseIterable, Sendable {
     /// Requests a host-owned Claude update for the selected tab.
     case updateClaude
     /// Requests destructive termination of the selected tab's remote tmux session.
+    case changeTmuxSession
     case terminateRemoteTmux
     case forkConversation
     case forkConversationRight

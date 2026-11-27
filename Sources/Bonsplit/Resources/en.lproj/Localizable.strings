@@ -25,6 +25,7 @@
 "tabContext.markTabAsRead" = "Mark Window as Read";
 "tabContext.markTabAsUnread" = "Mark Window as Unread";
 "tabContext.updateClaude" = "Update Claude in This Window";
+"tabContext.changeTmuxSession" = "Change tmux Session…";
 "tabContext.terminateRemoteTmux" = "End Remote tmux Session…";
 "tabContext.forkConversation" = "Fork Conversation";
 "tabContext.forkConversationTo" = "Fork Conversation To";

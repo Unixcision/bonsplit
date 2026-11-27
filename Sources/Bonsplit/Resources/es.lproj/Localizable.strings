@@ -25,6 +25,7 @@
 "tabContext.markTabAsRead" = "Marcar ventana como leída";
 "tabContext.markTabAsUnread" = "Marcar ventana como no leída";
 "tabContext.updateClaude" = "Actualizar Claude en esta ventana";
+"tabContext.changeTmuxSession" = "Cambiar sesión tmux…";
 "tabContext.terminateRemoteTmux" = "Terminar sesión tmux remota…";
 "tabContext.forkConversation" = "Bifurcar conversación";
 "tabContext.forkConversationTo" = "Bifurcar conversación en";

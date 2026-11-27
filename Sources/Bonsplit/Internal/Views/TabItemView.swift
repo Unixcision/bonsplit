@@ -1066,8 +1066,20 @@ enum TabContextMenuBuilder {
             to: menu
         )
 
-        if state.canTerminateRemoteTmux {
+        if state.canChangeTmuxSession || state.canTerminateRemoteTmux {
             addSeparatorIfNeeded(to: menu)
+        }
+        if state.canChangeTmuxSession {
+            addAction(
+                title: localized("tabContext.changeTmuxSession", defaultValue: "Change tmux Session…"),
+                action: .changeTmuxSession,
+                systemImage: "arrow.left.arrow.right",
+                state: state,
+                target: target,
+                to: menu
+            )
+        }
+        if state.canTerminateRemoteTmux {
             addAction(
                 title: localized("tabContext.terminateRemoteTmux", defaultValue: "End Remote tmux Session…"),
                 action: .terminateRemoteTmux,
