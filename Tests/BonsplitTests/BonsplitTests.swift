@@ -190,46 +190,43 @@ final class BonsplitTests: XCTestCase {
     }
 
     @MainActor
-    func testCloseSelectedTabKeepsIndexStableWhenPossible() {
-        do {
-            let config = BonsplitConfiguration(newTabPosition: .end)
-            let controller = BonsplitController(configuration: config)
+    func testClosingTheSelectedTabSelectsTheOneOnItsLeft() {
+        let controller = BonsplitController(configuration: BonsplitConfiguration(newTabPosition: .end))
+        let tab0 = controller.createTab(title: "0")!
+        let tab1 = controller.createTab(title: "1")!
+        let tab2 = controller.createTab(title: "2")!
+        let tab3 = controller.createTab(title: "3")!
+        let pane = controller.focusedPaneId!
 
-            let tab0 = controller.createTab(title: "0")!
-            let tab1 = controller.createTab(title: "1")!
-            let tab2 = controller.createTab(title: "2")!
+        // In the middle: 1, not 3, which moved into its slot.
+        controller.selectTab(tab2)
+        _ = controller.closeTab(tab2)
+        XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab1)
 
-            let pane = controller.focusedPaneId!
+        // The last one.
+        controller.selectTab(tab3)
+        _ = controller.closeTab(tab3)
+        XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab1)
 
-            controller.selectTab(tab1)
-            XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab1)
+        // The leftmost one has nothing on its left: the new first tab.
+        controller.selectTab(tab0)
+        _ = controller.closeTab(tab0)
+        XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab1)
+    }
 
-            _ = controller.closeTab(tab1)
+    @MainActor
+    func testClosingAnotherTabKeepsTheSelectedOne() {
+        let controller = BonsplitController(configuration: BonsplitConfiguration(newTabPosition: .end))
+        let tab0 = controller.createTab(title: "0")!
+        let tab1 = controller.createTab(title: "1")!
+        let tab2 = controller.createTab(title: "2")!
+        let pane = controller.focusedPaneId!
 
-            // Order is [0,1,2] and 1 was selected; after close we should select 2 (same index).
-            XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab2)
-            XCTAssertNotNil(controller.tab(tab0))
-        }
-
-        do {
-            let config = BonsplitConfiguration(newTabPosition: .end)
-            let controller = BonsplitController(configuration: config)
-
-            let tab0 = controller.createTab(title: "0")!
-            let tab1 = controller.createTab(title: "1")!
-            let tab2 = controller.createTab(title: "2")!
-
-            let pane = controller.focusedPaneId!
-
-            controller.selectTab(tab2)
-            XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab2)
-
-            _ = controller.closeTab(tab2)
-
-            // Closing last should select previous.
-            XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab1)
-            XCTAssertNotNil(controller.tab(tab0))
-        }
+        controller.selectTab(tab1)
+        _ = controller.closeTab(tab0)
+        XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab1)
+        _ = controller.closeTab(tab2)
+        XCTAssertEqual(controller.selectedTab(inPane: pane)?.id, tab1)
     }
 
     @MainActor

@@ -61,16 +61,10 @@ final class PaneState: Identifiable {
         guard let index = tabs.firstIndex(where: { $0.id == tabId }) else { return nil }
         let tab = tabs.remove(at: index)
 
-        // If we removed the selected tab, keep the index stable when possible:
-        // prefer selecting the tab that moved into the removed tab's slot (the "next" tab),
-        // and only fall back to selecting the previous tab when we removed the last tab.
+        // If we removed the selected tab, select the one on its left, or the new first one when
+        // the leftmost tab was removed. Removing any other tab leaves the selection alone.
         if selectedTabId == tabId {
-            if !tabs.isEmpty {
-                let newIndex = min(index, max(0, tabs.count - 1))
-                selectedTabId = tabs[newIndex].id
-            } else {
-                selectedTabId = nil
-            }
+            selectedTabId = tabs.isEmpty ? nil : tabs[max(0, index - 1)].id
         }
 
         return tab
